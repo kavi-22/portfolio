@@ -4,41 +4,41 @@
 
 @layer base {
   :root {
-    /* Light Theme Specification */
-    --bg-main: #F5F5F0;
+    /* Carex UX Case Study Light Theme (Reference Palette) */
+    --bg-main: #F8FAFC;
     --bg-surface: #FFFFFF;
     --bg-elevated: #FFFFFF;
-    --bg-muted: #E6EAEF;
-    --text-primary: #171923;
-    --text-secondary: #707586;
-    --text-muted: #9CA3AF;
-    --accent: #536DFF;
-    --accent-hover: #4159FF;
-    --accent-soft: rgba(83, 109, 255, 0.08);
-    --border: #E5E7EB;
-    --border-subtle: #F0F2F5;
-    --shadow-sm: 0 1px 3px rgba(23, 25, 35, 0.04), 0 0 0 1px #E5E7EB;
-    --shadow-md: 0 4px 16px -2px rgba(23, 25, 35, 0.06), 0 0 0 1px #E5E7EB;
-    --shadow-hover: 0 12px 30px -4px rgba(83, 109, 255, 0.15), 0 0 0 1px rgba(83, 109, 255, 0.35);
+    --bg-muted: #F1F5F9;
+    --text-primary: #0F172A;
+    --text-secondary: #64748B;
+    --text-muted: #94A3B8;
+    --accent: #2563EB;
+    --accent-hover: #1D4ED8;
+    --accent-soft: rgba(37, 99, 235, 0.08);
+    --border: #E2E8F0;
+    --border-subtle: #F1F5F9;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 0 0 1px #E2E8F0;
+    --shadow-md: 0 10px 25px -4px rgba(37, 99, 235, 0.07), 0 0 0 1px #E2E8F0;
+    --shadow-hover: 0 20px 35px -6px rgba(37, 99, 235, 0.14), 0 0 0 1px rgba(37, 99, 235, 0.3);
   }
 
   .dark {
-    /* Dark Theme Specification (Default) */
-    --bg-main: #0B0F14;
-    --bg-surface: #121923;
-    --bg-elevated: #182230;
-    --bg-muted: #151F2D;
-    --text-primary: #F3F5F7;
-    --text-secondary: #A6B0BE;
+    /* Carex Dark Complement (Deep Oceanic Slate) */
+    --bg-main: #0A0F1D;
+    --bg-surface: #111A2E;
+    --bg-elevated: #18233C;
+    --bg-muted: #152037;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
     --text-muted: #64748B;
-    --accent: #8B9CFF;
-    --accent-hover: #7588FF;
-    --accent-soft: rgba(139, 156, 255, 0.12);
-    --border: rgba(255, 255, 255, 0.09);
-    --border-subtle: rgba(255, 255, 255, 0.05);
+    --accent: #38BDF8;
+    --accent-hover: #60A5FA;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-subtle: rgba(255, 255, 255, 0.04);
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.08);
-    --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.09);
-    --shadow-hover: 0 12px 32px -4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(139, 156, 255, 0.35);
+    --shadow-md: 0 10px 30px -4px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.09);
+    --shadow-hover: 0 20px 40px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.35);
   }
 
   html {

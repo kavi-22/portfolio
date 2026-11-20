@@ -42,9 +42,10 @@ export const PROFILE: Profile = {
     process.env.NEXT_PUBLIC_RESUME_LINK ||
     process.env.RESUME_LINK ||
     "https://drive.google.com/file/d/11B0OPc5IV-ZqxioR1nTUr0jOaPT7RaFZ/view?usp=drivesdk",
+  avatarUrl: "/profile.jpg",
   stats: {
     projectsBuilt: "3 Production Apps",
-    yearsExperience: "1+ Year Experience",
+    yearsExperience: "1.6+ Years Experience",
     technologies: "15+ Technologies",
     currentRole: "Associate Software Engineer @ Arizon Digital",
   },
