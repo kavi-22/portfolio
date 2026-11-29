@@ -62,6 +62,15 @@ export default function ContactForm() {
         body: JSON.stringify(formData),
       });
 
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        setStatus({
+          type: "error",
+          message: `Server error (${res.status}). Please restart the dev server or email directly.`,
+        });
+        return;
+      }
+
       const data: ContactApiResponse = await res.json();
 
       if (res.ok && data.success) {
