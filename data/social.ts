@@ -31,10 +31,11 @@ export const SOCIAL_LINKS: SocialItem[] = [
 ];
 
 export const NAV_LINKS = [
+  { label: "Home", href: "#" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
+  { label: "Skills", href: "#skills" },
+  { label: "AI Workflow", href: "#ai-workflow" },
+  { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];

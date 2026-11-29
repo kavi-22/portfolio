@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#151517" />
+  <rect x="48" y="48" width="704" height="404" rx="20" fill="#0B0B0C" stroke="#26262A" stroke-width="2" />
+  <text x="88" y="108" font-family="monospace" font-size="14" fill="#A1A19B" letter-spacing="2">WEATHER PRO · CHENNAI, IN</text>
+  <text x="88" y="210" font-family="sans-serif" font-size="76" font-weight="600" fill="#EDEDEA">28°C</text>
+  <text x="88" y="252" font-family="sans-serif" font-size="20" fill="#A1A19B">5-day forecast · Geolocation fallback · OpenWeather API</text>
+  <line x1="88" y1="310" x2="712" y2="310" stroke="#26262A" stroke-width="1" />
+  <rect x="88" y="344" width="136" height="68" rx="12" fill="#151517" stroke="#26262A" />
+  <text x="108" y="376" font-family="monospace" font-size="12" fill="#A1A19B">HUMIDITY</text>
+  <text x="108" y="400" font-family="sans-serif" font-size="18" font-weight="600" fill="#EDEDEA">68%</text>
+  <rect x="244" y="344" width="136" height="68" rx="12" fill="#151517" stroke="#26262A" />
+  <text x="264" y="376" font-family="monospace" font-size="12" fill="#A1A19B">WIND</text>
+  <text x="264" y="400" font-family="sans-serif" font-size="18" font-weight="600" fill="#EDEDEA">12 km/h</text>
+  <rect x="400" y="344" width="136" height="68" rx="12" fill="#151517" stroke="#26262A" />
+  <text x="420" y="376" font-family="monospace" font-size="12" fill="#A1A19B">PRESSURE</text>
+  <text x="420" y="400" font-family="sans-serif" font-size="18" font-weight="600" fill="#EDEDEA">1012 hPa</text>
+  <circle cx="672" cy="180" r="36" fill="none" stroke="#7C8CFF" stroke-width="3" />
+</svg>

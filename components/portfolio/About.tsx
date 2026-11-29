@@ -1,180 +1,95 @@
 import React from "react";
-import {
-  User,
-  GraduationCap,
-  MapPin,
-  Sparkles,
-  Github,
-  FileText,
-  Compass,
-  ArrowRight,
-  Code2,
-  Cpu
-} from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { EXPERIENCES } from "@/data/experience";
+import { formatDuration, getTotalExperienceMonths } from "@/lib/experience";
+import Container from "@/components/ui/Container";
+import Reveal from "@/components/ui/Reveal";
+import ProtectedProfileImage from "@/components/portfolio/ProtectedProfileImage";
 
 export default function About() {
+  const totalDuration = formatDuration(getTotalExperienceMonths(EXPERIENCES));
+
+  const cards = [
+    {
+      title: PROFILE.role,
+      subtitle: "Arizon Digital",
+    },
+    {
+      title: "Next.js & React.js",
+      subtitle: "Core Stack",
+    },
+    {
+      title: totalDuration,
+      subtitle: "Verified Experience",
+    },
+  ];
+
   return (
-    <section id="about" className="py-24 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/2 -right-40 w-96 h-96 bg-cyan-600/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="max-w-2xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/40 border border-cyan-500/30 text-xs font-mono text-cyan-300 mb-3">
-            <User size={13} />
-            <span>ABOUT ME</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Background, Specialization &amp; Engineering Philosophy
-          </h2>
-        </div>
-
-        {/* Content Grid */}
-        <div className="grid lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Visual Profile Card & Highlights */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 backdrop-blur-md relative overflow-hidden shadow-card-subtle">
-              {/* Subtle top border gradient */}
-              <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-cyan-500 via-emerald-500 to-transparent" />
-
-              {/* Developer Avatar Representation */}
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 flex items-center justify-center text-2xl shadow-inner">
-                  👨‍💻
+    <section
+      id="about"
+      className="py-20 md:py-28 border-b border-rule"
+      aria-labelledby="about-heading"
+    >
+      <Container>
+        <Reveal>
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Portrait Card with Live Status Badge + Hover Effect */}
+            <div className="lg:col-span-4 max-w-sm mx-auto lg:max-w-none w-full">
+              <div className="group relative rounded-2xl overflow-hidden border border-rule hover:border-accent/60 bg-surface p-2 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_-14px_rgba(240,163,92,0.18)]">
+                <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+                  <ProtectedProfileImage
+                    src={PROFILE.avatarUrl || "/profile.jpg"}
+                    alt={`${PROFILE.name} — ${PROFILE.role}`}
+                  />
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold text-white tracking-tight">{PROFILE.name}</h3>
-                  <p className="text-xs font-mono text-cyan-400">{PROFILE.role}</p>
-                  <p className="text-xs text-slate-400 mt-0.5">{PROFILE.location}</p>
-                </div>
-              </div>
-
-              {/* Quick Info Items */}
-              <div className="space-y-3 border-t border-slate-800/80 pt-4 text-xs">
-                <div className="flex items-center justify-between py-1 border-b border-slate-800/40">
-                  <span className="text-slate-400 flex items-center gap-1.5">
-                    <GraduationCap size={14} className="text-emerald-400" />
-                    Education
+                <div className="mt-2 px-3 py-2 rounded-xl bg-background border border-rule group-hover:border-accent/30 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.08em] transition-colors duration-200">
+                  <span className="flex items-center gap-2 text-content">
+                    <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                    <span>Open to opportunities</span>
                   </span>
-                  <span className="text-slate-200 font-medium text-right">B.Sc. CS · Annamalai Univ.</span>
+                  <span className="text-muted">2026</span>
                 </div>
-                <div className="flex items-center justify-between py-1 border-b border-slate-800/40">
-                  <span className="text-slate-400 flex items-center gap-1.5">
-                    <MapPin size={14} className="text-cyan-400" />
-                    Location
-                  </span>
-                  <span className="text-slate-200 font-medium">India (Open to Remote)</span>
-                </div>
-                <div className="flex items-center justify-between py-1">
-                  <span className="text-slate-400 flex items-center gap-1.5">
-                    <Sparkles size={14} className="text-amber-400" />
-                    Status
-                  </span>
-                  <span className="text-emerald-300 font-medium">{PROFILE.availability || "Open"}</span>
-                </div>
-              </div>
-
-              {/* Action Buttons inside Card */}
-              <div className="pt-6 flex items-center gap-3">
-                {PROFILE.resumeUrl && (
-                  <a
-                    href={PROFILE.resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-white transition-all"
-                  >
-                    <FileText size={14} className="text-cyan-400" />
-                    <span>Download CV</span>
-                  </a>
-                )}
-                {PROFILE.social.github && (
-                  <a
-                    href={PROFILE.social.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition-all"
-                    aria-label="GitHub Profile"
-                  >
-                    <Github size={16} />
-                  </a>
-                )}
               </div>
             </div>
 
-            {/* Target Opportunities Box */}
-            <div className="p-5 rounded-2xl bg-[#0b1120] border border-slate-800/90 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400">
-                <Compass size={14} className="text-cyan-400" />
-                <span>Target Opportunities</span>
+            {/* Right Editorial Bio + 3 Cards */}
+            <div className="lg:col-span-8 space-y-8">
+              <div className="space-y-4">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+                  {"// OVERVIEW"}
+                </p>
+
+                <h2
+                  id="about-heading"
+                  className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-content leading-[1.08]"
+                >
+                  Hello, I&apos;m {PROFILE.name}
+                </h2>
+
+                <p className="text-base sm:text-lg text-muted leading-[1.65] max-w-[65ch]">
+                  {PROFILE.summary}
+                </p>
               </div>
-              <div className="space-y-2">
-                {PROFILE.lookingFor.map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs text-slate-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
-                    <span>{item}</span>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {cards.map((card) => (
+                  <div
+                    key={card.subtitle}
+                    className="group p-5 rounded-xl bg-surface border border-rule hover:border-accent/60 hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(240,163,92,0.16)] transition-[border-color,transform,box-shadow] duration-200 space-y-1.5"
+                  >
+                    <div className="font-display text-base sm:text-lg font-semibold text-content group-hover:text-accent transition-colors duration-150">
+                      {card.title}
+                    </div>
+                    <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                      {card.subtitle}
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-
-          {/* Right Column: Bio Narrative & Technical Focus */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/40 border border-slate-800/80 space-y-5">
-              <h3 className="text-xl font-bold text-white">
-                Building purposeful digital solutions with clean architecture
-              </h3>
-
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                {PROFILE.summary}
-              </p>
-
-              <div className="grid sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800/80 space-y-2">
-                  <div className="flex items-center gap-2 font-semibold text-sm text-cyan-300">
-                    <Code2 size={16} />
-                    <span>Frontend Engineering</span>
-                  </div>
-                  <p className="text-xs text-slate-400 leading-relaxed">
-                    Crafting responsive, accessible UIs using Next.js App Router, React 19, TypeScript, and modern CSS frameworks.
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800/80 space-y-2">
-                  <div className="flex items-center gap-2 font-semibold text-sm text-emerald-300">
-                    <Cpu size={16} />
-                    <span>Systems &amp; APIs</span>
-                  </div>
-                  <p className="text-xs text-slate-400 leading-relaxed">
-                    Integrating RESTful endpoints, state orchestration, serverless route handlers, and data structures.
-                  </p>
-                </div>
-              </div>
-
-              {/* What I'm Learning Pill strip */}
-              {PROFILE.currentlyLearning.length > 0 && (
-                <div className="pt-4 border-t border-slate-800/80 space-y-2">
-                  <span className="text-xs font-mono text-slate-400 uppercase tracking-wider block">
-                    Currently Expanding Knowledge In:
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {PROFILE.currentlyLearning.map((item) => (
-                      <span
-                        key={item}
-                        className="px-2.5 py-1 rounded-md bg-emerald-950/30 border border-emerald-500/20 text-xs font-mono text-emerald-300"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
+        </Reveal>
+      </Container>
     </section>
   );
 }

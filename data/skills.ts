@@ -2,44 +2,67 @@ import { SkillCategory } from "@/types/portfolio";
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: "Frameworks & Libraries",
-    description: "Modern component-driven frontend technologies powering high-conversion web applications",
+    id: "frontend",
+    title: "Frontend Engineering",
+    description:
+      "Building responsive, accessible user interfaces and modular component architectures with modern React and Next.js.",
     skills: [
-      { name: "Next.js (App Router)", category: "frontend", description: "SSR, SSG, Server Components, API routes", highlight: true },
-      { name: "React (18 / 19)", category: "frontend", description: "Hooks, Context API, Component Hierarchy", highlight: true },
-      { name: "Tailwind CSS", category: "frontend", description: "Responsive layouts, utility architecture, dark mode", highlight: true },
+      { name: "HTML5", category: "frontend", description: "Semantic markup and accessible document structure", highlight: true },
+      { name: "CSS3", category: "frontend", description: "Modern layouts with Flexbox, CSS Grid, and responsive styling" },
+      { name: "JavaScript", category: "frontend", description: "ES6+ syntax, asynchronous patterns, and browser APIs", highlight: true },
+      { name: "TypeScript", category: "frontend", description: "Strict type safety, interfaces, and maintainable contracts", highlight: true },
+      { name: "React.js", category: "frontend", description: "Component architecture, hooks, state, and context", highlight: true },
+      { name: "Next.js", category: "frontend", description: "App Router, server rendering, and full-stack routes", highlight: true },
+      { name: "Tailwind CSS", category: "frontend", description: "Utility-first design systems and themeable styling", highlight: true },
     ],
   },
   {
-    title: "Headless Commerce & CMS",
-    description: "Enterprise e-commerce architectures and visual content management systems",
+    id: "backend",
+    title: "Backend Engineering",
+    description:
+      "Designing and integrating server-side APIs, service workflows, and secure access controls.",
     skills: [
-      { name: "BigCommerce Catalyst", category: "frontend", description: "Composable storefront framework & Next.js integration", highlight: true },
-      { name: "BigCommerce Storefront APIs", category: "backend", description: "Cart, Checkout, Customer, Catalog GraphQL/REST", highlight: true },
-      { name: "Makeswift CMS", category: "tools", description: "Visual drag-and-drop builder for Next.js dynamic pages", highlight: true },
+      { name: "Node.js", category: "backend", description: "Server-side JavaScript runtime and API handlers", highlight: true },
+      { name: "REST APIs", category: "backend", description: "Endpoint design, validation, and structured JSON contracts", highlight: true },
+      { name: "API Integration", category: "backend", description: "Connecting storefronts and web apps with external services", highlight: true },
+      { name: "Authentication", category: "backend", description: "Session handling and verified user identity flows" },
+      { name: "Authorization", category: "backend", description: "Role and access-control checks across protected endpoints" },
     ],
   },
   {
-    title: "Programming Languages",
-    description: "Core scripting and typed programming fundamentals",
+    id: "databases",
+    title: "Database and Data Management",
+    description:
+      "Relational data modeling and caching workflows supporting full-stack applications.",
     skills: [
-      { name: "JavaScript (ES6+)", category: "languages", description: "Async/Await, DOM manipulation, modular JS", highlight: true },
-      { name: "TypeScript", category: "languages", description: "Strict type safety, interfaces, generics", highlight: true },
-      { name: "HTML5 & Semantic Web", category: "languages", description: "Accessibility (WCAG), SEO structure", highlight: true },
-      { name: "CSS3 / Modern Layouts", category: "languages", description: "Flexbox, Grid, keyframe animations, responsive design" },
-      { name: "Python", category: "languages", description: "Core syntax, data structures & algorithms (Basics)" },
-      { name: "SQL", category: "languages", description: "Relational queries, schema design, joins (Basics)" },
+      { name: "MySQL", category: "databases", description: "Relational schemas, structured queries, and data integrity", highlight: true },
+      { name: "Redis", category: "databases", description: "In-memory caching and fast key-value data access" },
     ],
   },
   {
-    title: "Developer Tools & Platforms",
-    description: "Version control, API testing, build optimization, and cloud deployment",
+    id: "ecommerce",
+    title: "E-Commerce and CMS",
+    description:
+      "Delivering composable storefronts, CMS-driven landing experiences, and commerce platform integrations.",
     skills: [
-      { name: "Git & GitHub", category: "tools", description: "Branching strategies, PR reviews, code collaboration", highlight: true },
-      { name: "Postman", category: "tools", description: "REST/GraphQL API debugging, automated test collections", highlight: true },
-      { name: "VS Code", category: "tools", description: "Full-featured IDE workflows, debugging, linters" },
-      { name: "Vercel", category: "tools", description: "Continuous integration, edge deployments & previews", highlight: true },
-      { name: "pnpm / npm", category: "tools", description: "Package management, dependency resolution" },
+      { name: "BigCommerce", category: "ecommerce", description: "Storefront architecture, catalog, and checkout workflows", highlight: true },
+      { name: "BigCommerce Catalyst", category: "ecommerce", description: "Composable Next.js storefront framework", highlight: true },
+      { name: "Shopify", category: "ecommerce", description: "E-commerce platform concepts and storefront customization" },
+      { name: "Makeswift", category: "ecommerce", description: "Visual CMS integration for dynamic marketing pages", highlight: true },
+      { name: "Headless Commerce", category: "ecommerce", description: "Decoupled frontend and API-driven commerce experiences", highlight: true },
+      { name: "Shopware", category: "ecommerce", description: "E-commerce platform familiarity and storefront workflows" },
+    ],
+  },
+  {
+    id: "infrastructure",
+    title: "Development and Infrastructure",
+    description:
+      "Version control, package management, and deployment workflows for reliable delivery.",
+    skills: [
+      { name: "Git", category: "infrastructure", description: "Branching, history management, and collaborative workflows", highlight: true },
+      { name: "GitHub", category: "infrastructure", description: "Pull requests, code reviews, and repository management", highlight: true },
+      { name: "pnpm", category: "infrastructure", description: "Fast, deterministic workspace dependency management" },
+      { name: "Vercel", category: "infrastructure", description: "Production deployments, previews, and edge hosting", highlight: true },
     ],
   },
 ];

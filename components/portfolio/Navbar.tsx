@@ -1,31 +1,35 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Menu, X, FileText, Sparkles, ArrowUpRight } from "lucide-react";
-import { PROFILE } from "@/data/profile";
+import React, { useState, useEffect, useRef } from "react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { NAV_LINKS } from "@/data/social";
+import { useTheme } from "@/components/theme/ThemeProvider";
+import Container from "@/components/ui/Container";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 24);
 
-      // Section spy
-      const sections = NAV_LINKS.map(link => link.href.replace("#", ""));
-      const scrollPosition = window.scrollY + 100;
+      if (window.scrollY < 160) {
+        setActiveSection("home");
+        return;
+      }
+
+      const sections = NAV_LINKS.map((link) => link.href.replace("#", "")).filter(Boolean);
+      const scrollPosition = window.scrollY + 180;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const sectionEl = document.getElementById(sections[i]);
-        if (sectionEl) {
-          const top = sectionEl.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(sections[i]);
-            break;
-          }
+        if (sectionEl && scrollPosition >= sectionEl.offsetTop) {
+          setActiveSection(sections[i]);
+          return;
         }
       }
     };
@@ -35,61 +39,76 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") {
+          setMobileMenuOpen(false);
+          menuButtonRef.current?.focus();
+        }
+      };
+      window.addEventListener("keydown", handleKeyDown);
+      return () => {
+        window.removeEventListener("keydown", handleKeyDown);
+        document.body.style.overflow = "unset";
+      };
     } else {
       document.body.style.overflow = "unset";
     }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
   }, [mobileMenuOpen]);
 
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
+    if (href === "#") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setActiveSection("home");
+      return;
+    }
     const targetId = href.replace("#", "");
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.location.href = `/${href}`;
     }
   };
 
+  const mainLinks = NAV_LINKS.filter((link) => link.href !== "#" && link.href !== "#contact");
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200 ${
         scrolled
-          ? "bg-[#090d16]/85 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/20 py-3"
-          : "bg-transparent py-5"
+          ? "bg-background/95 backdrop-blur-xl border-b border-rule shadow-sm"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand / Logo */}
+      <Container className="h-16 flex items-center justify-between gap-4">
+        {/* Personal Wordmark */}
         <a
           href="#"
-          className="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg p-1"
-          aria-label={`${PROFILE.name} - Home`}
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavClick("#");
+          }}
+          className={`font-display text-lg font-bold tracking-tight hover:text-accent transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1 py-1 ${
+            scrolled ? "text-content" : "text-[#111113] dark:text-white"
+          }`}
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-500 p-[1.5px] shadow-sm group-hover:shadow-glow-cyan transition-all duration-300">
-            <div className="w-full h-full bg-[#090d16] rounded-[10px] flex items-center justify-center font-mono font-bold text-white text-sm">
-              {PROFILE.name.charAt(0)}
-            </div>
-          </div>
-          <div className="flex flex-col">
-            <span className="font-bold tracking-tight text-white group-hover:text-cyan-300 transition-colors text-base">
-              {PROFILE.name}
-              <span className="text-cyan-400">.</span>
-            </span>
-            <span className="text-[10px] font-mono text-slate-400 -mt-1 hidden sm:inline-block">
-              {PROFILE.role}
-            </span>
-          </div>
+          Kavi<span className="text-accent">.</span>
         </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 bg-slate-900/60 p-1.5 rounded-full border border-slate-800/80 backdrop-blur-md" aria-label="Main Navigation">
-          {NAV_LINKS.map((link) => {
+        {/* Desktop Links (high-contrast pill when unscrolled) */}
+        <nav
+          className={`hidden md:flex items-center gap-6 transition-colors duration-200 ${
+            scrolled
+              ? ""
+              : "px-5 py-2 rounded-full bg-white/90 dark:bg-[#111113]/85 backdrop-blur-md border border-black/10 dark:border-white/20 shadow-sm"
+          }`}
+          aria-label="Main Navigation"
+        >
+          {mainLinks.map((link) => {
             const sectionId = link.href.replace("#", "");
             const isActive = activeSection === sectionId;
             return (
@@ -100,10 +119,14 @@ export default function Navbar() {
                   e.preventDefault();
                   handleNavClick(link.href);
                 }}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                  isActive
-                    ? "bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm"
-                    : "text-slate-300 hover:text-white hover:bg-slate-800/60"
+                className={`text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1 py-0.5 ${
+                  scrolled
+                    ? isActive
+                      ? "text-content font-semibold"
+                      : "text-muted hover:text-content"
+                    : isActive
+                      ? "text-[#111113] dark:text-white font-semibold"
+                      : "text-[#111113]/75 dark:text-white/80 hover:text-[#111113] dark:hover:text-white"
                 }`}
               >
                 {link.label}
@@ -112,31 +135,17 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right Action Area */}
+        {/* Desktop CTA & Theme Toggle */}
         <div className="hidden md:flex items-center gap-3">
-          {PROFILE.availability && (
-            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-[11px] font-medium text-emerald-300">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>{PROFILE.availability}</span>
-            </div>
-          )}
-
-          {PROFILE.resumeUrl && (
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-xs font-medium text-slate-200 hover:text-white transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              aria-label="Download or view resume"
-            >
-              <FileText size={13} className="text-cyan-400" />
-              <span>Resume</span>
-              <ArrowUpRight size={12} className="text-slate-400" />
-            </a>
-          )}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            className="w-10 h-10 rounded-full border border-rule bg-surface text-content hover:border-content flex items-center justify-center transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            {theme === "dark" ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
+          </button>
 
           <a
             href="#contact"
@@ -144,44 +153,42 @@ export default function Navbar() {
               e.preventDefault();
               handleNavClick("#contact");
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 font-semibold text-xs transition-all shadow-sm hover:shadow-glow-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+            className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-content text-background text-sm font-medium hover:opacity-90 transition-opacity duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <span>Let&apos;s Talk</span>
+            Let&apos;s Talk
           </a>
         </div>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile Controls */}
         <div className="flex md:hidden items-center gap-2">
-          {PROFILE.availability && (
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-[10px] font-medium text-emerald-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="truncate max-w-[100px]">Available</span>
-            </div>
-          )}
-
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            aria-label={mobileMenuOpen ? "Close menu" : "Open navigation menu"}
-            aria-expanded={mobileMenuOpen}
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            className="min-w-[44px] min-h-[44px] rounded-full border border-rule bg-surface text-content flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {theme === "dark" ? <Sun size={18} strokeWidth={1.5} /> : <Moon size={18} strokeWidth={1.5} />}
+          </button>
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            className="min-w-[44px] min-h-[44px] rounded-full border border-rule bg-surface text-content flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            {mobileMenuOpen ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
           </button>
         </div>
-      </div>
+      </Container>
 
-      {/* Mobile Drawer */}
+      {/* Fullscreen Mobile Navigation */}
       {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 top-[60px] z-40 bg-[#090d16]/95 backdrop-blur-xl border-t border-slate-800/80 p-6 flex flex-col justify-between md:hidden animate-fade-in"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile Navigation"
-        >
-          <div className="space-y-2 py-4">
+        <div className="md:hidden fixed inset-0 top-16 bg-background/95 backdrop-blur-xl z-40 px-6 py-8 flex flex-col justify-between overflow-y-auto border-t border-rule">
+          <nav className="flex flex-col divide-y divide-rule" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => {
-              const sectionId = link.href.replace("#", "");
+              const sectionId = link.href === "#" ? "home" : link.href.replace("#", "");
               const isActive = activeSection === sectionId;
               return (
                 <a
@@ -191,43 +198,26 @@ export default function Navbar() {
                     e.preventDefault();
                     handleNavClick(link.href);
                   }}
-                  className={`block px-4 py-3 rounded-xl text-base font-medium transition-all ${
-                    isActive
-                      ? "bg-slate-800/80 text-cyan-300 border border-cyan-500/30"
-                      : "text-slate-300 hover:bg-slate-900/60 hover:text-white"
+                  className={`min-h-[52px] flex items-center text-xl font-display font-medium transition-colors ${
+                    isActive ? "text-accent" : "text-content"
                   }`}
                 >
                   {link.label}
                 </a>
               );
             })}
-          </div>
+          </nav>
 
-          <div className="pt-6 border-t border-slate-800/80 space-y-3 pb-8">
-            {PROFILE.resumeUrl && (
-              <a
-                href={PROFILE.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 font-medium text-sm"
-              >
-                <FileText size={16} className="text-cyan-400" />
-                <span>View Resume</span>
-                <ArrowUpRight size={14} className="text-slate-400" />
-              </a>
-            )}
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("#contact");
-              }}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 text-slate-950 font-semibold text-sm shadow-glow-cyan"
-            >
-              <Sparkles size={16} />
-              <span>Get In Touch</span>
-            </a>
-          </div>
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick("#contact");
+            }}
+            className="mt-8 min-h-[48px] w-full flex items-center justify-center rounded-full bg-accent text-white text-base font-medium"
+          >
+            Let&apos;s Talk
+          </a>
         </div>
       )}
     </header>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#151517" />
+  <rect x="48" y="48" width="704" height="404" rx="20" fill="#0B0B0C" stroke="#26262A" stroke-width="2" />
+  <text x="88" y="108" font-family="monospace" font-size="14" fill="#A1A19B" letter-spacing="2">GRADE CALCULATOR PRO · GPA ENGINE</text>
+  <text x="88" y="210" font-family="sans-serif" font-size="76" font-weight="600" fill="#EDEDEA">8.75 <tspan font-size="28" fill="#7C8CFF">CGPA</tspan></text>
+  <text x="88" y="252" font-family="sans-serif" font-size="20" fill="#A1A19B">Weighted credit logic · 4.0 / 10.0 scales · PDF export</text>
+  <line x1="88" y1="310" x2="712" y2="310" stroke="#26262A" stroke-width="1" />
+  <rect x="88" y="346" width="624" height="14" rx="7" fill="#151517" />
+  <rect x="88" y="346" width="520" height="14" rx="7" fill="#7C8CFF" />
+  <text x="88" y="398" font-family="monospace" font-size="13" fill="#A1A19B">VALIDATION: 0–100 BOUNDS · LOCAL PERSISTENCE · PRINT READY</text>
+</svg>

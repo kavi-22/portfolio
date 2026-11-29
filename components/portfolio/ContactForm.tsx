@@ -27,12 +27,12 @@ export default function ContactForm() {
     const errors: Record<string, string> = {};
 
     if (!formData.name.trim() || formData.name.trim().length < 2) {
-      errors.name = "Please enter your name (min 2 characters).";
+      errors.name = "Please enter your name (minimum 2 characters).";
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
-      errors.email = "Please enter a valid email address.";
+      errors.email = "Please provide a valid email address.";
     }
 
     if (!formData.message.trim() || formData.message.trim().length < 10) {
@@ -46,7 +46,7 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (loading) return; // Prevent duplicate submission
+    if (loading) return;
     if (!validateForm()) return;
 
     setLoading(true);
@@ -79,7 +79,7 @@ export default function ContactForm() {
       } else {
         setStatus({
           type: "error",
-          message: data.message || "Failed to submit message. Please try again.",
+          message: data.message || "Failed to submit message. Please try again or email directly.",
         });
         if (data.errors) {
           setFieldErrors(data.errors);
@@ -99,10 +99,11 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-slate-800 backdrop-blur-md space-y-5 shadow-card-subtle"
+      className="p-6 sm:p-8 rounded-2xl bg-surface border border-rule shadow-soft-md space-y-5"
       noValidate
+      aria-label="Contact inquiry form"
     >
-      {/* Honeypot Spam Protection Field - Hidden from humans */}
+      {/* Honeypot Spam Protection Field */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website-hp">Leave this field blank</label>
         <input
@@ -117,8 +118,8 @@ export default function ContactForm() {
 
       {/* Name Field */}
       <div>
-        <label htmlFor="contact-name" className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">
-          Your Name <span className="text-cyan-400">*</span>
+        <label htmlFor="contact-name" className="block text-xs font-medium text-content mb-1.5">
+          Your Name <span className="text-accent">*</span>
         </label>
         <input
           type="text"
@@ -131,15 +132,15 @@ export default function ContactForm() {
             if (fieldErrors.name) setFieldErrors({ ...fieldErrors, name: "" });
           }}
           placeholder="e.g. Alex Johnson"
-          className={`w-full px-4 py-3 rounded-xl bg-slate-950/80 border text-sm text-white placeholder:text-slate-600 focus:outline-none transition-colors ${
+          className={`w-full px-4 py-3 rounded-xl bg-background border text-sm text-content placeholder:text-muted/45 focus:outline-none transition-colors ${
             fieldErrors.name
-              ? "border-rose-500/80 focus:border-rose-500"
-              : "border-slate-800 focus:border-cyan-500/80 focus:ring-1 focus:ring-cyan-500/30"
+              ? "border-rose-500 focus:border-rose-500 focus:ring-1 focus:ring-rose-500/30"
+              : "border-rule focus:border-accent focus:ring-1 focus:ring-accent/30"
           }`}
         />
         {fieldErrors.name && (
-          <p className="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-            <AlertCircle size={12} />
+          <p className="text-xs text-rose-500 mt-1 flex items-center gap-1 font-medium" role="alert">
+            <AlertCircle size={12} strokeWidth={1.5} />
             <span>{fieldErrors.name}</span>
           </p>
         )}
@@ -147,8 +148,8 @@ export default function ContactForm() {
 
       {/* Email Field */}
       <div>
-        <label htmlFor="contact-email" className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">
-          Your Email Address <span className="text-cyan-400">*</span>
+        <label htmlFor="contact-email" className="block text-xs font-medium text-content mb-1.5">
+          Your Email Address <span className="text-accent">*</span>
         </label>
         <input
           type="email"
@@ -161,15 +162,15 @@ export default function ContactForm() {
             if (fieldErrors.email) setFieldErrors({ ...fieldErrors, email: "" });
           }}
           placeholder="alex@example.com"
-          className={`w-full px-4 py-3 rounded-xl bg-slate-950/80 border text-sm text-white placeholder:text-slate-600 focus:outline-none transition-colors ${
+          className={`w-full px-4 py-3 rounded-xl bg-background border text-sm text-content placeholder:text-muted/45 focus:outline-none transition-colors ${
             fieldErrors.email
-              ? "border-rose-500/80 focus:border-rose-500"
-              : "border-slate-800 focus:border-cyan-500/80 focus:ring-1 focus:ring-cyan-500/30"
+              ? "border-rose-500 focus:border-rose-500 focus:ring-1 focus:ring-rose-500/30"
+              : "border-rule focus:border-accent focus:ring-1 focus:ring-accent/30"
           }`}
         />
         {fieldErrors.email && (
-          <p className="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-            <AlertCircle size={12} />
+          <p className="text-xs text-rose-500 mt-1 flex items-center gap-1 font-medium" role="alert">
+            <AlertCircle size={12} strokeWidth={1.5} />
             <span>{fieldErrors.email}</span>
           </p>
         )}
@@ -177,8 +178,8 @@ export default function ContactForm() {
 
       {/* Subject Field */}
       <div>
-        <label htmlFor="contact-subject" className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">
-          Subject <span className="text-slate-500 text-[11px] lowercase">(optional)</span>
+        <label htmlFor="contact-subject" className="block text-xs font-medium text-content mb-1.5">
+          Subject <span className="text-muted text-xs font-normal">(optional)</span>
         </label>
         <input
           type="text"
@@ -186,15 +187,15 @@ export default function ContactForm() {
           disabled={loading}
           value={formData.subject}
           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-          placeholder="Project Inquiry / Job Opportunity"
-          className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/80 focus:ring-1 focus:ring-cyan-500/30 transition-colors"
+          placeholder="Project Inquiry / Software Developer Role"
+          className="w-full px-4 py-3 rounded-xl bg-background border border-rule text-sm text-content placeholder:text-muted/45 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-colors"
         />
       </div>
 
       {/* Message Field */}
       <div>
-        <label htmlFor="contact-message" className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">
-          Message <span className="text-cyan-400">*</span>
+        <label htmlFor="contact-message" className="block text-xs font-medium text-content mb-1.5">
+          Message <span className="text-accent">*</span>
         </label>
         <textarea
           id="contact-message"
@@ -206,16 +207,16 @@ export default function ContactForm() {
             setFormData({ ...formData, message: e.target.value });
             if (fieldErrors.message) setFieldErrors({ ...fieldErrors, message: "" });
           }}
-          placeholder="Hi Kavi, I'd like to discuss an opportunity or project..."
-          className={`w-full px-4 py-3 rounded-xl bg-slate-950/80 border text-sm text-white placeholder:text-slate-600 focus:outline-none transition-colors resize-none ${
+          placeholder="Hi Kaviyarasu, I would like to discuss an opportunity or project..."
+          className={`w-full px-4 py-3 rounded-xl bg-background border text-sm text-content placeholder:text-muted/45 focus:outline-none transition-colors resize-none ${
             fieldErrors.message
-              ? "border-rose-500/80 focus:border-rose-500"
-              : "border-slate-800 focus:border-cyan-500/80 focus:ring-1 focus:ring-cyan-500/30"
+              ? "border-rose-500 focus:border-rose-500 focus:ring-1 focus:ring-rose-500/30"
+              : "border-rule focus:border-accent focus:ring-1 focus:ring-accent/30"
           }`}
         />
         {fieldErrors.message && (
-          <p className="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-            <AlertCircle size={12} />
+          <p className="text-xs text-rose-500 mt-1 flex items-center gap-1 font-medium" role="alert">
+            <AlertCircle size={12} strokeWidth={1.5} />
             <span>{fieldErrors.message}</span>
           </p>
         )}
@@ -223,16 +224,16 @@ export default function ContactForm() {
 
       {/* Status Feedback Banner */}
       {status.type === "success" && (
-        <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 text-xs flex items-start gap-2.5 animate-fade-in" role="status">
-          <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-400" />
-          <span>{status.message}</span>
+        <div className="p-4 rounded-xl bg-accent/10 border border-accent/25 text-accent text-sm flex items-start gap-2.5 animate-fade-in" role="status">
+          <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-accent" />
+          <span className="font-medium">{status.message}</span>
         </div>
       )}
 
       {status.type === "error" && (
-        <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs flex items-start gap-2.5 animate-fade-in" role="alert">
-          <AlertCircle size={16} className="mt-0.5 shrink-0 text-rose-400" />
-          <span>{status.message}</span>
+        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-500 text-sm flex items-start gap-2.5 animate-fade-in" role="alert">
+          <AlertCircle size={18} className="mt-0.5 shrink-0 text-rose-500" />
+          <span className="font-medium">{status.message}</span>
         </div>
       )}
 
@@ -240,7 +241,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 font-semibold text-sm transition-all shadow-glow-cyan disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+        className="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-accent hover:bg-accent-hover text-white font-medium text-sm transition-[background-color,transform] duration-150 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         {loading ? (
           <>
@@ -250,7 +251,7 @@ export default function ContactForm() {
         ) : (
           <>
             <Send size={16} />
-            <span>Send Inquiry</span>
+            <span>Send Message</span>
           </>
         )}
       </button>

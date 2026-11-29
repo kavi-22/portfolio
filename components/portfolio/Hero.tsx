@@ -1,11 +1,18 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, Sparkles, Github, Linkedin, Mail, FileText, ChevronDown } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/data/profile";
-import CodeWindow from "./CodeWindow";
+import { EXPERIENCES } from "@/data/experience";
+import { getDynamicExperienceLabel } from "@/lib/experience";
+import Container from "@/components/ui/Container";
+import HeroTurntable from "@/components/portfolio/HeroTurntable";
 
 export default function Hero() {
+  const prefersReducedMotion = useReducedMotion();
+  const dynamicExperience = getDynamicExperienceLabel(EXPERIENCES);
+
   const handleScrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -14,150 +21,135 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-[92vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
-      {/* Background Gradients & Grid */}
-      <div className="absolute inset-0 grid-background opacity-60 pointer-events-none" />
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-cyan-600/15 via-emerald-600/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 -left-32 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 -right-32 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+    <section
+      className="relative min-h-[100svh] overflow-hidden border-b border-rule flex flex-col justify-between bg-background"
+      aria-labelledby="hero-title"
+    >
+      {/* Studio Spotlight Backdrop: White-Blue-Pink Gradient in Light Mode, Silver-to-Obsidian in Dark Mode */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none dark:hidden"
+        style={{
+          background:
+            "radial-gradient(circle at 52% 45%, #FFFFFF 0%, #E7F0FF 46%, #FBE4F6 82%, #EEF3FF 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none hidden dark:block"
+        style={{
+          background:
+            "radial-gradient(circle at 52% 45%, #EFEFEF 0%, #B9B9BC 48%, #262629 88%, #111113 100%)",
+        }}
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Introduction & CTAs */}
-          <div className="lg:col-span-7 space-y-6 text-left">
-            {/* Status / Availability Pill */}
-            {PROFILE.availability && (
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs font-medium text-slate-300 shadow-sm backdrop-blur-md">
-                <span className="flex h-2 w-2 relative">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span>{PROFILE.availability}</span>
-              </div>
-            )}
+      {/* Animated Background Watermark Typography Behind Portrait (Matches Video) */}
+      {prefersReducedMotion ? (
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-[15%] lg:top-[24%] pointer-events-none select-none whitespace-nowrap font-display font-bold uppercase text-[14vw] sm:text-[10vw] leading-none tracking-[-0.04em] text-black/[0.045] z-0"
+        >
+          {PROFILE.name} · SOFTWARE DEVELOPER · FULL STACK ·
+        </div>
+      ) : (
+        <motion.div
+          aria-hidden="true"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+          className="absolute top-[15%] lg:top-[24%] left-0 w-max pointer-events-none select-none whitespace-nowrap font-display font-bold uppercase text-[14vw] sm:text-[10vw] leading-none tracking-[-0.04em] text-black/[0.045] z-0"
+        >
+          {PROFILE.name} · SOFTWARE DEVELOPER · FULL STACK · E-COMMERCE · {PROFILE.name} · SOFTWARE DEVELOPER · FULL STACK · E-COMMERCE ·
+        </motion.div>
+      )}
 
-            {/* Main Headline */}
-            <div className="space-y-2">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
-                Hi, I&apos;m <span className="text-gradient">{PROFILE.name}</span>
-              </h1>
-              <div className="text-xl sm:text-2xl font-semibold text-slate-300">
-                {PROFILE.role}
-              </div>
-            </div>
+      {/* Centerpiece Cutout Portrait (stacked cleanly above text on mobile, full-bleed center on desktop) */}
+      <div className="relative w-full h-[38svh] min-h-[240px] max-h-[340px] mt-16 lg:mt-0 lg:h-full lg:min-h-0 lg:max-h-none lg:absolute lg:inset-0 flex items-end justify-center pointer-events-none z-10">
+        <HeroTurntable
+          src={PROFILE.avatarUrl || "/profile.jpg"}
+          alt={`${PROFILE.name} — ${PROFILE.role}`}
+        />
+      </div>
 
-            {/* Bio summary */}
-            <p className="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
-              {PROFILE.bio}
+      {/* Theme-Aware Editorial Overlays Around Subject */}
+      <Container className="relative z-20 flex-1 flex flex-col justify-between pt-4 pb-8 lg:pt-24 lg:pb-10">
+        <div className="my-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-4 lg:gap-6">
+          {/* Left Title: Software Developer */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 space-y-2 lg:space-y-2.5 text-center lg:text-left"
+          >
+            <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#111113]/80 dark:text-white font-semibold dark:drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+              HI, I&apos;M <span className="underline underline-offset-4">{PROFILE.name.toUpperCase()}</span>
             </p>
 
-            {/* Currently Working With Pills */}
-            <div className="pt-2">
-              <span className="text-xs font-mono text-slate-500 uppercase tracking-wider block mb-2">
-                Tech Stack
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {PROFILE.currentlyWorkingWith.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 rounded-md bg-slate-900/80 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-500/40 hover:text-cyan-300 transition-colors"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+            <h1
+              id="hero-title"
+              className="font-display font-bold uppercase tracking-[-0.03em] leading-[0.94] text-[#111113] dark:text-white dark:drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
+              style={{ fontSize: "clamp(34px, 4.8vw, 72px)" }}
+            >
+              SOFTWARE
+              <br />
+              DEVELOPER
+            </h1>
+
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#3F3F46] dark:text-white/85 pt-1 dark:drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+              {dynamicExperience} · Arizon Digital
+            </p>
+          </motion.div>
+
+          {/* Center Spacer */}
+          <div className="hidden lg:block lg:col-span-3" aria-hidden="true" />
+
+          {/* Right Supporting Mono Copy */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-4 text-center lg:text-right"
+          >
+            <div className="space-y-1.5 lg:space-y-2 max-w-sm mx-auto lg:max-w-xs lg:ml-auto lg:mr-0 dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent font-medium">
+                {"// WHERE LOGIC MEETS DESIGN"}
+              </p>
+              <p className="text-xs sm:text-sm text-[#111113] dark:text-white/95 leading-[1.6]">
+                Building fast, responsive web applications, e-commerce solutions, and full-stack software using modern tech stacks.
+              </p>
             </div>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-3 pt-4">
-              <button
-                type="button"
-                onClick={() => handleScrollTo("projects")}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 font-semibold text-sm transition-all shadow-glow-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
-              >
-                <span>View My Work</span>
-                <ArrowRight size={16} />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleScrollTo("contact")}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-200 hover:text-white font-medium text-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                <Mail size={16} className="text-cyan-400" />
-                <span>Contact Me</span>
-              </button>
-
-              {PROFILE.resumeUrl && (
-                <a
-                  href={PROFILE.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900/40 hover:bg-slate-800/80 border border-slate-800/80 text-slate-400 hover:text-slate-200 font-medium text-sm transition-all"
-                  aria-label="Download Resume"
-                >
-                  <FileText size={16} />
-                  <span>Resume</span>
-                </a>
-              )}
-            </div>
-
-            {/* Social Icons Strip */}
-            <div className="flex items-center gap-3 pt-3">
-              <span className="text-xs font-mono text-slate-500">Connect:</span>
-              {PROFILE.social.github && (
-                <a
-                  href={PROFILE.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-400 hover:text-white hover:border-cyan-500/40 hover:bg-slate-800/80 transition-all"
-                  aria-label="GitHub Profile"
-                >
-                  <Github size={18} />
-                </a>
-              )}
-              {PROFILE.social.linkedin && (
-                <a
-                  href={PROFILE.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-400 hover:text-white hover:border-cyan-500/40 hover:bg-slate-800/80 transition-all"
-                  aria-label="LinkedIn Profile"
-                >
-                  <Linkedin size={18} />
-                </a>
-              )}
-              {PROFILE.social.email && (
-                <a
-                  href={PROFILE.social.email}
-                  className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-400 hover:text-white hover:border-cyan-500/40 hover:bg-slate-800/80 transition-all"
-                  aria-label="Send Email"
-                >
-                  <Mail size={18} />
-                </a>
-              )}
-            </div>
-          </div>
-
-          {/* Right Column: Code Window Preview */}
-          <div className="lg:col-span-5 flex justify-center w-full">
-            <CodeWindow />
-          </div>
+          </motion.div>
         </div>
 
-        {/* Scroll indicator */}
-        <div className="hidden md:flex justify-center mt-12">
+        {/* Bottom Bar: Scroll Indicator Left, CTAs Right */}
+        <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 pt-5 lg:pt-4">
           <button
             type="button"
             onClick={() => handleScrollTo("about")}
-            className="flex flex-col items-center gap-1.5 text-slate-500 hover:text-cyan-400 transition-colors group focus:outline-none"
-            aria-label="Scroll down to About section"
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#3F3F46] dark:text-white/80 hover:text-[#111113] dark:hover:text-white transition-colors"
           >
-            <span className="text-[11px] font-mono tracking-wider uppercase">Explore</span>
-            <ChevronDown size={18} className="animate-bounce group-hover:text-cyan-400" />
+            <ArrowDown size={13} strokeWidth={1.5} />
+            <span>Scroll to explore</span>
           </button>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => handleScrollTo("projects")}
+              className="px-5 py-2.5 rounded-full bg-white border border-black/15 text-[#141413] text-xs sm:text-sm font-medium hover:border-accent transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-sm"
+            >
+              View My Work
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleScrollTo("contact")}
+              className="px-5 py-2.5 rounded-full bg-[#141413] border border-white/20 text-white text-xs sm:text-sm font-medium hover:bg-[#222226] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Contact Me
+            </button>
+          </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
