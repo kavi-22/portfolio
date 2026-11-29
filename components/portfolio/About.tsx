@@ -1,189 +1,95 @@
-"use client";
-
-import React, { useState } from "react";
-import { Workflow, Award, Clock, Layers, Sparkles } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import React from "react";
 import { PROFILE } from "@/data/profile";
 import { EXPERIENCES } from "@/data/experience";
-import { PROJECTS } from "@/data/projects";
-import { SKILL_CATEGORIES } from "@/data/skills";
 import { formatDuration, getTotalExperienceMonths } from "@/lib/experience";
+import Container from "@/components/ui/Container";
+import Reveal from "@/components/ui/Reveal";
+import ProtectedProfileImage from "@/components/portfolio/ProtectedProfileImage";
 
 export default function About() {
-  const prefersReducedMotion = useReducedMotion();
-  const [activePrinciple, setActivePrinciple] = useState(0);
+  const totalDuration = formatDuration(getTotalExperienceMonths(EXPERIENCES));
 
-  const totalMonths = getTotalExperienceMonths(EXPERIENCES);
-  const dynamicDuration = formatDuration(totalMonths);
-  const totalSkillsCount = SKILL_CATEGORIES.reduce((acc, cat) => acc + cat.skills.length, 0);
-
-  const principles = [
+  const cards = [
     {
-      title: "Software & full-stack engineering",
-      description:
-        "Developing end-to-end software features across React.js, Next.js, Node.js, REST APIs, authentication, authorization, MySQL, and Redis.",
+      title: PROFILE.role,
+      subtitle: "Arizon Digital",
     },
     {
-      title: "E-commerce & headless CMS platforms",
-      description:
-        "Building and integrating composable commerce solutions with BigCommerce, BigCommerce Catalyst, Makeswift, Shopify, and Shopware.",
+      title: "Next.js & React.js",
+      subtitle: "Core Stack",
     },
     {
-      title: "Modern web development & AI workflows",
-      description:
-        "Crafting accessible, maintainable TypeScript interfaces while applying Cursor, OpenAI Codex, Claude Code, GitHub Copilot, and Google Antigravity in daily workflows.",
+      title: totalDuration,
+      subtitle: "Verified Experience",
     },
   ];
 
   return (
     <section
       id="about"
-      className="py-16 sm:py-24 border-b border-rule relative"
+      className="py-20 md:py-28 border-b border-rule"
       aria-labelledby="about-heading"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
-        <div className="mb-10 max-w-2xl space-y-2">
-          <h2
-            id="about-heading"
-            className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-content-primary"
-          >
-            About &amp; Engineering Focus
-          </h2>
-          <p className="text-sm sm:text-base text-content-secondary">
-            Working across software development, e-commerce solutions, and modern full-stack web applications.
-          </p>
-        </div>
-
-        {/* Modern Interactive Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Bento Tile 1: Story & Interactive Principles */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-            className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-surface border border-rule shadow-soft-sm flex flex-col justify-between space-y-6"
-          >
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-accent">
-                <Sparkles size={14} />
-                <span>About {PROFILE.name}</span>
+      <Container>
+        <Reveal>
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Portrait Card with Live Status Badge + Hover Effect */}
+            <div className="lg:col-span-4 max-w-sm mx-auto lg:max-w-none w-full">
+              <div className="group relative rounded-2xl overflow-hidden border border-rule hover:border-accent/60 bg-surface p-2 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_-14px_rgba(240,163,92,0.18)]">
+                <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+                  <ProtectedProfileImage
+                    src={PROFILE.avatarUrl || "/profile.jpg"}
+                    alt={`${PROFILE.name} — ${PROFILE.role}`}
+                  />
+                </div>
+                <div className="mt-2 px-3 py-2 rounded-xl bg-background border border-rule group-hover:border-accent/30 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.08em] transition-colors duration-200">
+                  <span className="flex items-center gap-2 text-content">
+                    <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                    <span>Open to opportunities</span>
+                  </span>
+                  <span className="text-muted">2026</span>
+                </div>
               </div>
-              <p className="text-sm sm:text-base text-content-secondary leading-relaxed">
-                {PROFILE.summary}
-              </p>
             </div>
 
-            {/* Interactive Principle Selector */}
-            <div className="space-y-2.5 pt-2 border-t border-rule">
-              {principles.map((item, idx) => {
-                const isSelected = activePrinciple === idx;
-                return (
-                  <button
-                    key={item.title}
-                    type="button"
-                    onClick={() => setActivePrinciple(idx)}
-                    className={`w-full text-left p-4 rounded-xl border transition-colors duration-150 ${
-                      isSelected
-                        ? "bg-accent-soft border-accent/40"
-                        : "bg-surface-muted/40 border-rule-subtle hover:border-rule"
-                    }`}
+            {/* Right Editorial Bio + 3 Cards */}
+            <div className="lg:col-span-8 space-y-8">
+              <div className="space-y-4">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+                  {"// OVERVIEW"}
+                </p>
+
+                <h2
+                  id="about-heading"
+                  className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-content leading-[1.08]"
+                >
+                  Hello, I&apos;m {PROFILE.name}
+                </h2>
+
+                <p className="text-base sm:text-lg text-muted leading-[1.65] max-w-[65ch]">
+                  {PROFILE.summary}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {cards.map((card) => (
+                  <div
+                    key={card.subtitle}
+                    className="group p-5 rounded-xl bg-surface border border-rule hover:border-accent/60 hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(240,163,92,0.16)] transition-[border-color,transform,box-shadow] duration-200 space-y-1.5"
                   >
-                    <div className="text-sm font-semibold text-content-primary">
-                      {item.title}
+                    <div className="font-display text-base sm:text-lg font-semibold text-content group-hover:text-accent transition-colors duration-150">
+                      {card.title}
                     </div>
-                    {isSelected && (
-                      <p className="text-xs sm:text-sm text-content-secondary mt-1.5 leading-relaxed">
-                        {item.description}
-                      </p>
-                    )}
-                  </button>
-                );
-              })}
+                    <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                      {card.subtitle}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-          </motion.div>
-
-          {/* Bento Tile 2: Dynamic Metrics & Workflow Tile */}
-          <div className="lg:col-span-5 grid grid-cols-2 gap-5">
-            {/* Dynamic Experience Counter */}
-            <motion.div
-              whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-              transition={{ duration: 0.18 }}
-              className="p-5 sm:p-6 rounded-2xl bg-surface border border-rule shadow-soft-sm flex flex-col justify-between"
-            >
-              <div className="p-2.5 w-fit rounded-xl bg-accent-soft text-accent">
-                <Clock size={18} />
-              </div>
-              <div className="pt-6">
-                <div className="font-display text-xl sm:text-2xl font-bold text-content-primary">
-                  {dynamicDuration}
-                </div>
-                <div className="text-xs text-content-secondary mt-1">
-                  Dynamic employment duration
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Shipped Apps */}
-            <motion.div
-              whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-              transition={{ duration: 0.18 }}
-              className="p-5 sm:p-6 rounded-2xl bg-surface border border-rule shadow-soft-sm flex flex-col justify-between"
-            >
-              <div className="p-2.5 w-fit rounded-xl bg-accent-secondary/10 text-accent-secondary">
-                <Layers size={18} />
-              </div>
-              <div className="pt-6">
-                <div className="font-display text-xl sm:text-2xl font-bold text-content-primary">
-                  {PROJECTS.length} Projects
-                </div>
-                <div className="text-xs text-content-secondary mt-1">
-                  {totalSkillsCount} verified skills
-                </div>
-              </div>
-            </motion.div>
-
-            {/* AI-Powered Development Workflow Highlight */}
-            <motion.div
-              whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-              transition={{ duration: 0.18 }}
-              className="col-span-2 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-surface via-surface to-accent-soft border border-accent/30 shadow-soft-sm flex flex-col justify-between space-y-3"
-            >
-              <div className="flex items-center justify-between">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-accent-secondary">
-                  <Workflow size={15} />
-                  <span>AI-Powered Development Workflow</span>
-                </div>
-                <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-accent/15 text-accent">
-                  Tooling
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-content-secondary leading-relaxed">
-                Applying Cursor, OpenAI Codex, Claude Code, GitHub Copilot, and Google Antigravity for architecture planning, code review, debugging, and refactoring.
-              </p>
-            </motion.div>
-
-            {/* Rock Star Award */}
-            <motion.div
-              whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-              transition={{ duration: 0.18 }}
-              className="col-span-2 p-5 rounded-2xl bg-surface border border-rule shadow-soft-sm flex items-center gap-4"
-            >
-              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 shrink-0">
-                <Award size={20} />
-              </div>
-              <div>
-                <div className="text-sm font-semibold text-content-primary">
-                  Rock Star Award · Arizon Digital (2026)
-                </div>
-                <div className="text-xs text-content-secondary mt-0.5">
-                  Recognized for ownership and dependable client delivery.
-                </div>
-              </div>
-            </motion.div>
           </div>
-        </div>
-      </div>
+        </Reveal>
+      </Container>
     </section>
   );
 }

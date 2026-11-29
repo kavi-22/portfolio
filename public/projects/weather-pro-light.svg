@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="48%" stop-color="#E8F1FF" />
+      <stop offset="100%" stop-color="#FDE8F7" />
+    </linearGradient>
+    <linearGradient id="ringAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B5BFF" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgLight)" />
+  <rect x="48" y="48" width="704" height="404" rx="20" fill="#FFFFFF" fill-opacity="0.92" stroke="#D9E2F5" stroke-width="2" />
+  <text x="88" y="108" font-family="monospace" font-size="14" fill="#5B647A" letter-spacing="2">WEATHER PRO · CHENNAI, IN</text>
+  <text x="88" y="210" font-family="sans-serif" font-size="76" font-weight="600" fill="#111113">28°C</text>
+  <text x="88" y="252" font-family="sans-serif" font-size="20" fill="#4F566B">5-day forecast · Geolocation fallback · OpenWeather API</text>
+  <line x1="88" y1="310" x2="712" y2="310" stroke="#E2E8F6" stroke-width="1" />
+  <rect x="88" y="344" width="136" height="68" rx="12" fill="#F6F8FF" stroke="#DCE4F5" />
+  <text x="108" y="376" font-family="monospace" font-size="12" fill="#5B647A">HUMIDITY</text>
+  <text x="108" y="400" font-family="sans-serif" font-size="18" font-weight="600" fill="#111113">68%</text>
+  <rect x="244" y="344" width="136" height="68" rx="12" fill="#F6F8FF" stroke="#DCE4F5" />
+  <text x="264" y="376" font-family="monospace" font-size="12" fill="#5B647A">WIND</text>
+  <text x="264" y="400" font-family="sans-serif" font-size="18" font-weight="600" fill="#111113">12 km/h</text>
+  <rect x="400" y="344" width="136" height="68" rx="12" fill="#F6F8FF" stroke="#DCE4F5" />
+  <text x="420" y="376" font-family="monospace" font-size="12" fill="#5B647A">PRESSURE</text>
+  <text x="420" y="400" font-family="sans-serif" font-size="18" font-weight="600" fill="#111113">1012 hPa</text>
+  <circle cx="672" cy="180" r="36" fill="none" stroke="url(#ringAccent)" stroke-width="4" />
+</svg>

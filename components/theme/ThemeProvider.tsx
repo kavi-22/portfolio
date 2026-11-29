@@ -18,15 +18,22 @@ const ThemeContext = createContext<ThemeContextType>({
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Read persisted theme or default to dark (#1C1C22)
+    const applyTheme = (nextTheme: Theme) => {
+      const root = document.documentElement;
+      if (nextTheme === "dark") {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
+    };
+
     try {
-      const savedTheme = localStorage.getItem("theme") as Theme | null;
-      if (savedTheme === "light" || savedTheme === "dark") {
-        setThemeState(savedTheme);
-        applyTheme(savedTheme);
+      const saved = localStorage.getItem("theme") as Theme | null;
+      if (saved === "light" || saved === "dark") {
+        setThemeState(saved);
+        applyTheme(saved);
       } else {
         setThemeState("dark");
         applyTheme("dark");
@@ -34,31 +41,22 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } catch {
       applyTheme("dark");
     }
-    setMounted(true);
   }, []);
 
-  const applyTheme = (newTheme: Theme) => {
-    const root = document.documentElement;
-    if (newTheme === "dark") {
-      root.classList.add("dark");
-      root.setAttribute("data-theme", "dark");
+  const setTheme = (nextTheme: Theme) => {
+    setThemeState(nextTheme);
+    if (nextTheme === "dark") {
+      document.documentElement.classList.add("dark");
     } else {
-      root.classList.remove("dark");
-      root.setAttribute("data-theme", "light");
+      document.documentElement.classList.remove("dark");
     }
-  };
-
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-    applyTheme(newTheme);
     try {
-      localStorage.setItem("theme", newTheme);
+      localStorage.setItem("theme", nextTheme);
     } catch {}
   };
 
   const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
+    setTheme(theme === "dark" ? "light" : "dark");
   };
 
   return (
@@ -71,4 +69,3 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 export function useTheme() {
   return useContext(ThemeContext);
 }
-

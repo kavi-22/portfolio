@@ -1,45 +1,17 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { ArrowRight, Download, Github, Linkedin, Mail, ChevronDown } from "lucide-react";
-import { motion, AnimatePresence, useMotionValue, useMotionTemplate, useReducedMotion } from "framer-motion";
+import React from "react";
+import { ArrowDown } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/data/profile";
 import { EXPERIENCES } from "@/data/experience";
-import { getDynamicExperienceLabel, getDynamicExperienceShort } from "@/lib/experience";
-import ProtectedProfileImage from "@/components/portfolio/ProtectedProfileImage";
-
-const DYNAMIC_FOCUS_AREAS = [
-  "Software Development",
-  "E-Commerce & Headless Commerce",
-  "Web Development & UI Systems",
-  "Full Stack Engineering",
-];
+import { getDynamicExperienceLabel } from "@/lib/experience";
+import Container from "@/components/ui/Container";
+import HeroTurntable from "@/components/portfolio/HeroTurntable";
 
 export default function Hero() {
   const prefersReducedMotion = useReducedMotion();
-  const [focusIndex, setFocusIndex] = useState(0);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const dynamicExperienceShort = getDynamicExperienceShort(EXPERIENCES);
-  const dynamicExperienceFull = getDynamicExperienceLabel(EXPERIENCES);
-
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    const interval = setInterval(() => {
-      setFocusIndex((prev) => (prev + 1) % DYNAMIC_FOCUS_AREAS.length);
-    }, 3200);
-    return () => clearInterval(interval);
-  }, [prefersReducedMotion]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (prefersReducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  };
-
-  const spotlightBg = useMotionTemplate`radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(124, 92, 255, 0.14), rgba(0, 229, 255, 0.05) 40%, transparent 75%)`;
+  const dynamicExperience = getDynamicExperienceLabel(EXPERIENCES);
 
   const handleScrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -50,194 +22,134 @@ export default function Hero() {
 
   return (
     <section
-      onMouseMove={handleMouseMove}
-      className="relative pt-28 pb-14 sm:pt-36 sm:pb-20 overflow-hidden border-b border-rule"
+      className="relative min-h-[100svh] overflow-hidden border-b border-rule flex flex-col justify-between bg-background"
       aria-labelledby="hero-title"
     >
-      {/* Subtle Aurora Mesh & Cursor Spotlight */}
+      {/* Studio Spotlight Backdrop: White-Blue-Pink Gradient in Light Mode, Silver-to-Obsidian in Dark Mode */}
       <div
-        className="absolute -top-40 left-1/4 w-[500px] h-[500px] rounded-full bg-accent/15 blur-[130px] pointer-events-none"
         aria-hidden="true"
+        className="absolute inset-0 pointer-events-none dark:hidden"
+        style={{
+          background:
+            "radial-gradient(circle at 52% 45%, #FFFFFF 0%, #E7F0FF 46%, #FBE4F6 82%, #EEF3FF 100%)",
+        }}
       />
       <div
-        className="absolute top-20 right-1/5 w-[400px] h-[400px] rounded-full bg-accent-secondary/10 blur-[120px] pointer-events-none"
         aria-hidden="true"
+        className="absolute inset-0 pointer-events-none hidden dark:block"
+        style={{
+          background:
+            "radial-gradient(circle at 52% 45%, #EFEFEF 0%, #B9B9BC 48%, #262629 88%, #111113 100%)",
+        }}
       />
-      <motion.div
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{ background: spotlightBg }}
-        aria-hidden="true"
-      />
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          {/* Left Column */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Role & Rotating Technical Focus Pill */}
-            <div className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface/90 border border-rule shadow-soft-sm backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-secondary opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-secondary" />
-              </span>
-              <div className="h-4 overflow-hidden flex items-center">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={DYNAMIC_FOCUS_AREAS[focusIndex]}
-                    initial={prefersReducedMotion ? false : { y: 12, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={prefersReducedMotion ? undefined : { y: -12, opacity: 0 }}
-                    transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
-                    className="text-xs font-medium text-content-primary"
-                  >
-                    {DYNAMIC_FOCUS_AREAS[focusIndex]}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
-              <span className="text-rule">·</span>
-              <span className="text-xs font-semibold text-accent">{dynamicExperienceFull}</span>
-            </div>
+      {/* Animated Background Watermark Typography Behind Portrait (Matches Video) */}
+      {prefersReducedMotion ? (
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-[15%] lg:top-[24%] pointer-events-none select-none whitespace-nowrap font-display font-bold uppercase text-[14vw] sm:text-[10vw] leading-none tracking-[-0.04em] text-black/[0.045] z-0"
+        >
+          {PROFILE.name} · SOFTWARE DEVELOPER · FULL STACK ·
+        </div>
+      ) : (
+        <motion.div
+          aria-hidden="true"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+          className="absolute top-[15%] lg:top-[24%] left-0 w-max pointer-events-none select-none whitespace-nowrap font-display font-bold uppercase text-[14vw] sm:text-[10vw] leading-none tracking-[-0.04em] text-black/[0.045] z-0"
+        >
+          {PROFILE.name} · SOFTWARE DEVELOPER · FULL STACK · E-COMMERCE · {PROFILE.name} · SOFTWARE DEVELOPER · FULL STACK · E-COMMERCE ·
+        </motion.div>
+      )}
 
-            {/* Display Headline */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-              className="space-y-3"
-            >
-              <p className="text-sm sm:text-base font-medium text-accent">
-                {PROFILE.headline}
-              </p>
-              <h1
-                id="hero-title"
-                className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[62px] font-bold tracking-tight leading-[1.06] text-content-primary"
-              >
-                Hi, I&apos;m {PROFILE.name}. <br />
-                <span className="bg-gradient-to-r from-accent via-[#A18BFF] to-accent-secondary bg-clip-text text-transparent">
-                  Software Developer building scalable web &amp; commerce solutions.
-                </span>
-              </h1>
-            </motion.div>
+      {/* Centerpiece Cutout Portrait (stacked cleanly above text on mobile, full-bleed center on desktop) */}
+      <div className="relative w-full h-[38svh] min-h-[240px] max-h-[340px] mt-16 lg:mt-0 lg:h-full lg:min-h-0 lg:max-h-none lg:absolute lg:inset-0 flex items-end justify-center pointer-events-none z-10">
+        <HeroTurntable
+          src={PROFILE.avatarUrl || "/profile.jpg"}
+          alt={`${PROFILE.name} — ${PROFILE.role}`}
+        />
+      </div>
 
-            <p className="text-base sm:text-lg text-content-secondary leading-relaxed max-w-[58ch]">
-              {PROFILE.bio}
+      {/* Theme-Aware Editorial Overlays Around Subject */}
+      <Container className="relative z-20 flex-1 flex flex-col justify-between pt-4 pb-8 lg:pt-24 lg:pb-10">
+        <div className="my-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-4 lg:gap-6">
+          {/* Left Title: Software Developer */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 space-y-2 lg:space-y-2.5 text-center lg:text-left"
+          >
+            <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#111113]/80 dark:text-white font-semibold dark:drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+              HI, I&apos;M <span className="underline underline-offset-4">{PROFILE.name.toUpperCase()}</span>
             </p>
 
-            {/* Core Stack Chips */}
-            <div className="flex flex-wrap gap-2 pt-1">
-              {PROFILE.currentlyWorkingWith.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-3 py-1.5 rounded-xl bg-surface/80 border border-rule text-xs font-medium text-content-primary hover:border-accent/50 hover:text-accent transition-colors duration-150 shadow-soft-sm"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+            <h1
+              id="hero-title"
+              className="font-display font-bold uppercase tracking-[-0.03em] leading-[0.94] text-[#111113] dark:text-white dark:drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
+              style={{ fontSize: "clamp(34px, 4.8vw, 72px)" }}
+            >
+              SOFTWARE
+              <br />
+              DEVELOPER
+            </h1>
 
-            {/* Primary & Secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <button
-                type="button"
-                onClick={() => handleScrollTo("projects")}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-[#5E42E8] hover:brightness-110 text-white font-semibold text-sm transition-[filter,transform] duration-150 active:scale-[0.97] shadow-soft-md focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <span>Explore projects</span>
-                <ArrowRight size={16} />
-              </button>
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#3F3F46] dark:text-white/85 pt-1 dark:drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+              {dynamicExperience} · Arizon Digital
+            </p>
+          </motion.div>
 
-              {PROFILE.resumeUrl && (
-                <a
-                  href={PROFILE.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface hover:bg-surface-muted border border-rule text-content-primary font-medium text-sm transition-[background-color,border-color,transform] duration-150 active:scale-[0.97] shadow-soft-sm"
-                >
-                  <Download size={16} className="text-accent" />
-                  <span>Download CV</span>
-                </a>
-              )}
-            </div>
+          {/* Center Spacer */}
+          <div className="hidden lg:block lg:col-span-3" aria-hidden="true" />
 
-            {/* Social Row */}
-            <div className="flex items-center gap-3 pt-2">
-              {PROFILE.social.github && (
-                <a
-                  href={PROFILE.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="p-2.5 rounded-xl bg-surface border border-rule text-content-secondary hover:text-accent hover:border-accent/40 transition-colors duration-150"
-                >
-                  <Github size={17} />
-                </a>
-              )}
-              {PROFILE.social.linkedin && (
-                <a
-                  href={PROFILE.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="p-2.5 rounded-xl bg-surface border border-rule text-content-secondary hover:text-accent hover:border-accent/40 transition-colors duration-150"
-                >
-                  <Linkedin size={17} />
-                </a>
-              )}
-              <a
-                href={`mailto:${PROFILE.email}`}
-                aria-label="Email"
-                className="p-2.5 rounded-xl bg-surface border border-rule text-content-secondary hover:text-accent hover:border-accent/40 transition-colors duration-150"
-              >
-                <Mail size={17} />
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: Protected Profile Card */}
+          {/* Right Supporting Mono Copy */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.23, 1, 0.32, 1] }}
-            className="lg:col-span-5 max-w-sm sm:max-w-md mx-auto lg:max-w-none w-full"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-4 text-center lg:text-right"
           >
-            <div className="relative p-2 rounded-3xl bg-gradient-to-br from-accent/30 via-rule to-accent-secondary/30 shadow-soft-md">
-              <div className="rounded-[20px] bg-surface p-3 space-y-3">
-                <ProtectedProfileImage
-                  src={PROFILE.avatarUrl || "/profile.jpg"}
-                  alt={`${PROFILE.name} — ${PROFILE.role}`}
-                />
-
-                <div className="px-2 pb-1 flex items-center justify-between gap-2 text-xs">
-                  <div>
-                    <div className="font-semibold text-content-primary">{PROFILE.name}</div>
-                    <div className="text-content-secondary">Arizon Digital · Chennai</div>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-full bg-accent-soft text-accent font-semibold border border-accent/25">
-                    {dynamicExperienceShort} exp
-                  </span>
-                </div>
-              </div>
+            <div className="space-y-1.5 lg:space-y-2 max-w-sm mx-auto lg:max-w-xs lg:ml-auto lg:mr-0 dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent font-medium">
+                {"// WHERE LOGIC MEETS DESIGN"}
+              </p>
+              <p className="text-xs sm:text-sm text-[#111113] dark:text-white/95 leading-[1.6]">
+                Building fast, responsive web applications, e-commerce solutions, and full-stack software using modern tech stacks.
+              </p>
             </div>
           </motion.div>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="mt-12 flex justify-center">
+        {/* Bottom Bar: Scroll Indicator Left, CTAs Right */}
+        <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 pt-5 lg:pt-4">
           <button
             type="button"
             onClick={() => handleScrollTo("about")}
-            aria-label="Scroll to About section"
-            className="inline-flex flex-col items-center gap-1 text-xs text-content-muted hover:text-accent transition-colors duration-150"
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#3F3F46] dark:text-white/80 hover:text-[#111113] dark:hover:text-white transition-colors"
           >
+            <ArrowDown size={13} strokeWidth={1.5} />
             <span>Scroll to explore</span>
-            <motion.span
-              animate={prefersReducedMotion ? undefined : { y: [0, 5, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <ChevronDown size={16} />
-            </motion.span>
           </button>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => handleScrollTo("projects")}
+              className="px-5 py-2.5 rounded-full bg-white border border-black/15 text-[#141413] text-xs sm:text-sm font-medium hover:border-accent transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-sm"
+            >
+              View My Work
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleScrollTo("contact")}
+              className="px-5 py-2.5 rounded-full bg-[#141413] border border-white/20 text-white text-xs sm:text-sm font-medium hover:bg-[#222226] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Contact Me
+            </button>
+          </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

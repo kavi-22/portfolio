@@ -9,37 +9,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        background: 'var(--bg-main)',
-        surface: {
-          DEFAULT: 'var(--bg-surface)',
-          elevated: 'var(--bg-elevated)',
-          muted: 'var(--bg-muted)',
-        },
-        content: {
-          primary: 'var(--text-primary)',
-          secondary: 'var(--text-secondary)',
-          muted: 'var(--text-muted)',
-        },
-        accent: {
-          DEFAULT: 'var(--accent)',
-          hover: 'var(--accent-hover)',
-          secondary: 'var(--accent-secondary)',
-          soft: 'var(--accent-soft)',
-        },
-        rule: {
-          DEFAULT: 'var(--border)',
-          subtle: 'var(--border-subtle)',
-        },
+        background: 'var(--bg)',
+        surface: 'var(--surface)',
+        content: 'var(--text)',
+        muted: 'var(--muted)',
+        rule: 'var(--border)',
+        accent: 'var(--accent)',
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'Fira Code', 'Menlo', 'monospace'],
-      },
-      boxShadow: {
-        'soft-sm': 'var(--shadow-sm)',
-        'soft-md': 'var(--shadow-md)',
-        'soft-hover': 'var(--shadow-hover)',
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },

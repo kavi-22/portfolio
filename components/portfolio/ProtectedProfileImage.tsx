@@ -60,7 +60,16 @@ export default function ProtectedProfileImage({
       role="region"
       aria-label="Protected Profile Photo"
     >
-      <div className="relative aspect-[4/4.6] w-full rounded-2xl overflow-hidden bg-surface border border-rule shadow-soft-md">
+      <div className="relative aspect-[4/4.6] w-full rounded-2xl overflow-hidden bg-background border border-rule">
+        {/* Vintage warm vignette behind cutout */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 45%, rgba(232, 155, 79, 0.16) 0%, rgba(200, 90, 43, 0.08) 45%, rgba(13, 14, 18, 0.35) 100%)",
+          }}
+        />
         <Image
           src={imageSrc}
           alt={alt}
@@ -70,7 +79,7 @@ export default function ProtectedProfileImage({
           onError={() => setImageError(true)}
           draggable={false}
           onDragStart={(e) => e.preventDefault()}
-          className="object-cover object-top pointer-events-none"
+          className="object-contain object-bottom pointer-events-none sepia-[0.14] contrast-[1.05] saturate-[0.9]"
           style={{
             WebkitTouchCallout: "none",
             WebkitUserSelect: "none",
@@ -99,8 +108,8 @@ export default function ProtectedProfileImage({
             showToast ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
           }`}
         >
-          <div className="px-3.5 py-2 rounded-lg bg-surface-elevated/95 backdrop-blur-md border border-rule text-content-primary shadow-soft-md flex items-center gap-2 text-xs whitespace-nowrap">
-            <Lock size={13} className="text-accent shrink-0" />
+          <div className="px-3.5 py-2 rounded-lg bg-surface border border-rule text-content flex items-center gap-2 text-xs whitespace-nowrap">
+            <Lock size={13} strokeWidth={1.5} className="text-accent shrink-0" />
             <span className="font-medium">Image download protected</span>
           </div>
         </div>

@@ -5,8 +5,8 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07080F" },
-    { media: "(prefers-color-scheme: light)", color: "#F6F7FB" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F8FF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0C0D10" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -43,11 +43,13 @@ export const metadata: Metadata = {
     title: `${PROFILE.name} | ${PROFILE.role}`,
     description: PROFILE.bio,
     siteName: `${PROFILE.name} Portfolio`,
+    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: `${PROFILE.name} — ${PROFILE.role}` }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${PROFILE.name} | ${PROFILE.role}`,
     description: PROFILE.bio,
+    images: ["/og-image.svg"],
   },
   robots: {
     index: true,
@@ -82,13 +84,12 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
-        {/* Anti-flash inline theme initializer */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -97,15 +98,10 @@ export default function RootLayout({
                   var saved = localStorage.getItem('theme');
                   if (saved === 'light') {
                     document.documentElement.classList.remove('dark');
-                    document.documentElement.setAttribute('data-theme', 'light');
                   } else {
                     document.documentElement.classList.add('dark');
-                    document.documentElement.setAttribute('data-theme', 'dark');
                   }
-                } catch (e) {
-                  document.documentElement.classList.add('dark');
-                  document.documentElement.setAttribute('data-theme', 'dark');
-                }
+                } catch (e) {}
               })();
             `,
           }}

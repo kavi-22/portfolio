@@ -1,129 +1,158 @@
 "use client";
 
-import React, { useState } from "react";
-import { Layers, Code2, ShoppingBag, Server, Database, Wrench } from "lucide-react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { SKILL_CATEGORIES } from "@/data/skills";
+import Container from "@/components/ui/Container";
+import Reveal from "@/components/ui/Reveal";
+
+const ALL_SKILLS = SKILL_CATEGORIES.flatMap((cat) => cat.skills);
+const MIDPOINT = Math.ceil(ALL_SKILLS.length / 2);
+const ROW_ONE = ALL_SKILLS.slice(0, MIDPOINT);
+const ROW_TWO = ALL_SKILLS.slice(MIDPOINT);
+
+const CAPABILITY_CARDS = [
+  {
+    num: "// 01",
+    title: "Frontend Development",
+    description:
+      "Building responsive, accessible interfaces and modular component systems.",
+    tags: "HTML5 · CSS3 · JavaScript · TypeScript · React.js · Next.js · Tailwind CSS",
+  },
+  {
+    num: "// 02",
+    title: "Backend & Databases",
+    description:
+      "REST API development, external service integration, auth flows, and data persistence.",
+    tags: "Node.js · REST APIs · Authentication · Authorization · MySQL · Redis",
+  },
+  {
+    num: "// 03",
+    title: "E-Commerce & CMS",
+    description:
+      "Composable storefronts and content-driven experiences for modern commerce teams.",
+    tags: "BigCommerce · BigCommerce Catalyst · Shopify · Makeswift · Headless Commerce · Shopware",
+  },
+  {
+    num: "// 04",
+    title: "AI-Powered Workflow & Infra",
+    description:
+      "Using AI coding assistants and platforms for analysis, debugging, and clean delivery.",
+    tags: "Cursor · OpenAI Codex · Claude Code · GitHub Copilot · Google Antigravity · Git · Vercel",
+  },
+];
 
 export default function Skills() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const prefersReducedMotion = useReducedMotion();
-
-  const filterTabs = [
-    { id: "all", label: "All", icon: Layers },
-    { id: "frontend", label: "Frontend", icon: Code2 },
-    { id: "backend", label: "Backend", icon: Server },
-    { id: "databases", label: "Databases", icon: Database },
-    { id: "ecommerce", label: "E-Commerce & CMS", icon: ShoppingBag },
-    { id: "infrastructure", label: "Dev & Infra", icon: Wrench },
-  ];
-
-  const filteredCategories =
-    selectedCategory === "all"
-      ? SKILL_CATEGORIES
-      : SKILL_CATEGORIES.filter((cat) => cat.id === selectedCategory);
+  const trackOne = [...ROW_ONE, ...ROW_ONE];
+  const trackTwo = [...ROW_TWO, ...ROW_TWO];
 
   return (
     <section
       id="skills"
-      className="py-16 sm:py-24 border-b border-rule"
+      className="py-20 md:py-28 border-b border-rule overflow-hidden"
       aria-labelledby="skills-heading"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
-        {/* Header + Sliding Pill Tabs */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div className="space-y-2 max-w-xl">
+      <Container>
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+              {"// TECHNICAL STACK"}
+            </p>
             <h2
               id="skills-heading"
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-content-primary"
+              className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-content"
             >
-              Technical Skills
+              Technologies I Work With
             </h2>
-            <p className="text-sm sm:text-base text-content-secondary">
-              Verified technologies and platforms across frontend, backend, databases, headless commerce, and infrastructure.
+            <p className="text-sm sm:text-base text-muted leading-[1.6]">
+              Practical engineering experience across web development, backend APIs, headless commerce, and infrastructure.
             </p>
           </div>
+        </Reveal>
+      </Container>
 
-          <div
-            className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-surface border border-rule shadow-soft-sm"
-            role="tablist"
-            aria-label="Filter skills by technical domain"
-          >
-            {filterTabs.map((tab) => {
-              const Icon = tab.icon;
-              const isSelected = selectedCategory === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setSelectedCategory(tab.id)}
-                  className={`relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors duration-150 active:scale-[0.97] ${
-                    isSelected
-                      ? "text-white"
-                      : "text-content-secondary hover:text-content-primary"
-                  }`}
+      {/* Dual-Row Skill Pills Marquee (Matches Video 00:10) */}
+      <div className="space-y-3.5 mb-14 select-none">
+        {prefersReducedMotion ? (
+          <Container>
+            <div className="flex flex-wrap justify-center gap-3">
+              {ALL_SKILLS.map((skill) => (
+                <span
+                  key={skill.name}
+                  className="px-5 py-2.5 rounded-xl bg-surface border border-rule text-sm font-medium text-content"
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="skills-active-tab"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-accent -z-10"
-                    />
-                  )}
-                  <Icon size={13} />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                  {skill.name}
+                </span>
+              ))}
+            </div>
+          </Container>
+        ) : (
+          <>
+            <motion.div
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{ duration: 68, repeat: Infinity, ease: "linear" }}
+              className="flex w-max items-center gap-3.5"
+            >
+              {trackOne.map((skill, idx) => (
+                <span
+                  key={`${skill.name}-1-${idx}`}
+                  className="px-5 py-2.5 rounded-xl bg-surface border border-rule hover:border-accent hover:text-accent hover:-translate-y-0.5 transition-[border-color,color,transform] duration-200 text-sm font-medium text-content whitespace-nowrap cursor-default"
+                >
+                  {skill.name}
+                </span>
+              ))}
+            </motion.div>
 
-        {/* Animated Domain Grid */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={selectedCategory}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-5"
-          >
-            {filteredCategories.map((category) => (
-              <div
-                key={category.id}
-                className="p-6 rounded-2xl bg-surface border border-rule hover:border-accent/35 shadow-soft-sm transition-colors duration-150"
-              >
-                <div className="mb-4">
-                  <h3 className="text-base sm:text-lg font-semibold text-content-primary">
-                    {category.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-content-secondary mt-1">
-                    {category.description}
-                  </p>
-                </div>
+            <motion.div
+              animate={{ x: ["-50%", "0%"] }}
+              transition={{ duration: 76, repeat: Infinity, ease: "linear" }}
+              className="flex w-max items-center gap-3.5"
+            >
+              {trackTwo.map((skill, idx) => (
+                <span
+                  key={`${skill.name}-2-${idx}`}
+                  className="px-5 py-2.5 rounded-xl bg-surface border border-rule hover:border-accent hover:text-accent hover:-translate-y-0.5 transition-[border-color,color,transform] duration-200 text-sm font-medium text-content whitespace-nowrap cursor-default"
+                >
+                  {skill.name}
+                </span>
+              ))}
+            </motion.div>
+          </>
+        )}
 
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <span
-                      key={skill.name}
-                      title={skill.description}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors duration-150 ${
-                        skill.highlight
-                          ? "bg-accent-soft border-accent/30 text-content-primary"
-                          : "bg-surface-muted/70 border-rule text-content-secondary"
-                      }`}
-                    >
-                      {skill.name}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+        <p className="text-center font-mono text-[11px] uppercase tracking-[0.14em] text-muted pt-3">
+          {"// ENGINEERING STACK"}
+        </p>
       </div>
+
+      {/* 4-Column Capability & AI Workflow Cards (Matches Video 00:12) */}
+      <Container>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {CAPABILITY_CARDS.map((card) => (
+            <div
+              key={card.num}
+              className="group p-6 rounded-2xl bg-surface border border-rule hover:border-accent/60 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-14px_rgba(240,163,92,0.18)] flex flex-col justify-between space-y-6 transition-[border-color,transform,box-shadow] duration-200"
+            >
+              <div className="space-y-3">
+                <p className="font-mono text-xs text-muted group-hover:text-accent transition-colors duration-150">
+                  {card.num}
+                </p>
+                <h3 className="font-display text-lg font-semibold text-content group-hover:text-accent transition-colors duration-150">
+                  {card.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-muted leading-[1.6]">
+                  {card.description}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-rule group-hover:border-accent/30 font-mono text-[11px] text-muted leading-relaxed transition-colors duration-150">
+                {card.tags}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Container>
     </section>
   );
 }
