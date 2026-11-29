@@ -62,8 +62,16 @@ export async function POST(req: NextRequest) {
     rateLimitMap.set(ip, now);
 
     const resendApiKey = process.env.RESEND_API_KEY;
-    const recipientEmail = process.env.CONTACT_EMAIL || "kavi22052004@gmail.com";
-    const fromEmail = process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
+    const recipientEmail = process.env.CONTACT_EMAIL || ""
+      .trim()
+      .replace(/^["']|["']$/g, "");
+    const rawFrom = (process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev")
+      .trim()
+      .replace(/^["']|["']$/g, "");
+    const fromHeader =
+      rawFrom.includes("<") && rawFrom.includes(">")
+        ? rawFrom
+        : `Portfolio Contact <${rawFrom}>`;
 
     const cleanName = name.trim();
     const cleanEmail = email.trim();
@@ -77,7 +85,7 @@ export async function POST(req: NextRequest) {
       console.warn(
         "⚠️ RESEND_API_KEY is not set. Simulating message dispatch in development:\n",
         {
-          from: fromEmail,
+          from: fromHeader,
           to: recipientEmail,
           replyTo: cleanEmail,
           subject: cleanSubject,
@@ -94,7 +102,7 @@ export async function POST(req: NextRequest) {
     const resend = new Resend(resendApiKey);
 
     const emailResult = await resend.emails.send({
-      from: `Portfolio Contact <${fromEmail}>`,
+      from: fromHeader,
       to: [recipientEmail],
       replyTo: cleanEmail,
       subject: `[Portfolio Inquiry] ${cleanSubject}`,

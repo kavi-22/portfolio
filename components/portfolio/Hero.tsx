@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, FileText } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/data/profile";
 import { EXPERIENCES } from "@/data/experience";
@@ -147,6 +147,18 @@ export default function Hero() {
             >
               Contact Me
             </button>
+
+            {PROFILE.resumeUrl && (
+              <a
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/90 dark:bg-[#1B1B20] border border-black/15 dark:border-white/25 text-[#141413] dark:text-white text-xs sm:text-sm font-medium hover:border-accent transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-sm"
+              >
+                <FileText size={14} strokeWidth={1.75} />
+                <span>Resume</span>
+              </a>
+            )}
           </div>
         </div>
       </Container>

@@ -49,7 +49,17 @@ export default function Footer() {
             © {currentYear} {PROFILE.name}. Built with curiosity + code.
           </span>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            {PROFILE.resumeUrl && (
+              <a
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-content transition-colors"
+              >
+                Resume
+              </a>
+            )}
             <a href={`mailto:${PROFILE.email}`} className="hover:text-content transition-colors">
               {PROFILE.email}
             </a>
