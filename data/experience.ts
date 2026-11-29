@@ -8,6 +8,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     employmentType: "Full-time",
     location: "Chennai, Tamil Nadu, India",
     period: "Jan 2026 – Present",
+    startDate: "2026-01-01",
+    endDate: null,
     description: "Develop and optimize scalable e-commerce storefronts and web interfaces using Next.js, React, and the BigCommerce Catalyst framework, integrating real-time APIs and headless CMS workflows.",
     responsibilities: [
       "Develop and optimize scalable e-commerce storefronts using Next.js and the BigCommerce Catalyst framework.",
@@ -39,6 +41,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     employmentType: "Internship",
     location: "Chennai, Tamil Nadu, India",
     period: "Jun 2025 – Dec 2025",
+    startDate: "2025-06-01",
+    endDate: "2025-12-31",
     description: "Completed intensive training in headless commerce and modern web frameworks, contributing to storefront rebuilds and legacy architecture migrations.",
     responsibilities: [
       "Completed intensive onboarding in BigCommerce Catalyst, Next.js, and Makeswift CMS, transitioning to active project delivery.",

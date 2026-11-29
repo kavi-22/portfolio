@@ -82,6 +82,8 @@ export interface ExperienceItem {
   employmentType?: string;
   location?: string;
   period: string;
+  startDate?: string;
+  endDate?: string | null;
   description?: string;
   responsibilities: string[];
   achievements?: string[];

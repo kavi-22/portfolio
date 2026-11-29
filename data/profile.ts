@@ -1,23 +1,26 @@
 import { Profile } from "@/types/portfolio";
+import { EXPERIENCES } from "@/data/experience";
+import { getDynamicExperienceLabel } from "@/lib/experience";
 
 export const PROFILE: Profile = {
   name: "Kaviyarasu C",
-  role: "Associate Software Engineer (L1)",
-  headline: "Full Stack Software Engineer | React, Next.js & Headless Commerce",
-  introHeadline: "Building high-performance web applications, modern e-commerce experiences, and reliable software interfaces.",
-  secondaryRole: "Associate Software Engineer at Arizon Digital",
+  role: "Software Developer",
+  headline: "Software Developer | E-Commerce & Web Development | Full Stack Engineering",
+  introHeadline: "Building reliable software applications, e-commerce solutions, and full-stack web experiences.",
+  secondaryRole: "Software Developer at Arizon Digital",
   location: "Chennai, Tamil Nadu, India",
   email: "kavi22052004@gmail.com",
   availability: "Available for opportunities",
-  bio: "Associate Software Engineer at Arizon Digital specialized in React, Next.js, and headless commerce architectures with BigCommerce Catalyst and Makeswift CMS. Experienced in building reusable UI systems, content-driven pages, and API integrations.",
-  summary: "Associate Software Engineer (L1) at Arizon Digital with practical experience developing modern headless storefronts, scalable component systems, and high-performance web applications using Next.js, React, TypeScript, and BigCommerce Catalyst. Proven background in migrating legacy architectures, collaborating across engineering teams, and delivering production features. Recognized with the 'Rock Star Award' for consistent performance, ownership, and impactful contributions.",
+  bio: "Software Developer at Arizon Digital working across software development, e-commerce solutions, and modern web applications with Next.js, React.js, TypeScript, Node.js, and headless commerce platforms.",
+  summary: "Software Developer at Arizon Digital with hands-on experience across software development, e-commerce platforms, and full-stack web applications. I work with Next.js, React.js, TypeScript, Node.js, REST APIs, MySQL, Redis, and headless commerce systems including BigCommerce Catalyst and Makeswift. Recognized with the 'Rock Star Award' for consistent ownership and dependable delivery.",
   currentlyWorkingWith: [
-    "Next.js 15",
-    "React 19",
+    "Next.js",
+    "React.js",
     "TypeScript",
     "Tailwind CSS",
     "BigCommerce Catalyst",
-    "Makeswift CMS",
+    "Makeswift",
+    "Node.js",
     "REST APIs"
   ],
   currentlyLearning: [
@@ -45,8 +48,8 @@ export const PROFILE: Profile = {
   avatarUrl: "/profile.jpg",
   stats: {
     projectsBuilt: "3 Production Apps",
-    yearsExperience: "1.6+ Years Experience",
+    yearsExperience: getDynamicExperienceLabel(EXPERIENCES),
     technologies: "15+ Technologies",
-    currentRole: "Associate Software Engineer @ Arizon Digital",
+    currentRole: "Software Developer @ Arizon Digital",
   },
 };

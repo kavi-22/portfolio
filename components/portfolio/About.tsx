@@ -1,165 +1,186 @@
-import React from "react";
-import { FileText, ArrowUpRight, GraduationCap, Award, MapPin, Building2, CheckCircle2 } from "lucide-react";
+"use client";
+
+import React, { useState } from "react";
+import { Workflow, Award, Clock, Layers, Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/data/profile";
+import { EXPERIENCES } from "@/data/experience";
+import { PROJECTS } from "@/data/projects";
+import { SKILL_CATEGORIES } from "@/data/skills";
+import { formatDuration, getTotalExperienceMonths } from "@/lib/experience";
 
 export default function About() {
+  const prefersReducedMotion = useReducedMotion();
+  const [activePrinciple, setActivePrinciple] = useState(0);
+
+  const totalMonths = getTotalExperienceMonths(EXPERIENCES);
+  const dynamicDuration = formatDuration(totalMonths);
+  const totalSkillsCount = SKILL_CATEGORIES.reduce((acc, cat) => acc + cat.skills.length, 0);
+
   const principles = [
     {
-      num: "01",
-      title: "Component Modularity & Strict Type Safety",
-      description: "Architecting reusable, type-safe UI components with TypeScript generics and clean props interfaces that scale reliably across large e-commerce teams.",
+      title: "Software & full-stack engineering",
+      description:
+        "Developing end-to-end software features across React.js, Next.js, Node.js, REST APIs, authentication, authorization, MySQL, and Redis.",
     },
     {
-      num: "02",
-      title: "Headless Composable Commerce",
-      description: "Decoupling frontend presentation from e-commerce backends via BigCommerce Catalyst and Makeswift CMS for rapid rendering, visual page building, and flexible content operations.",
+      title: "E-commerce & headless CMS platforms",
+      description:
+        "Building and integrating composable commerce solutions with BigCommerce, BigCommerce Catalyst, Makeswift, Shopify, and Shopware.",
     },
     {
-      num: "03",
-      title: "Defensive Engineering & Accessibility",
-      description: "Prioritizing resilient error boundaries, graceful API fallbacks, semantic HTML5, and WCAG 2.2 compliant keyboard navigation for all users.",
+      title: "Modern web development & AI workflows",
+      description:
+        "Crafting accessible, maintainable TypeScript interfaces while applying Cursor, OpenAI Codex, Claude Code, GitHub Copilot, and Google Antigravity in daily workflows.",
     },
   ];
 
   return (
-    <section id="about" className="py-16 md:py-24 relative overflow-hidden w-full" aria-labelledby="about-heading">
-      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-rule gap-4">
-          <div>
-            <span className="text-xs font-semibold tracking-wider uppercase text-accent mb-2 block">
-              Overview
-            </span>
-            <h2
-              id="about-heading"
-              className="text-3xl sm:text-4xl xl:text-5xl font-bold text-content-primary tracking-tight"
-            >
-              Background &amp; Engineering Philosophy
-            </h2>
-          </div>
-          <p className="text-sm sm:text-base text-content-secondary max-w-sm text-left md:text-right font-medium">
-            Associate Software Engineer (L1) at Arizon Digital
+    <section
+      id="about"
+      className="py-16 sm:py-24 border-b border-rule relative"
+      aria-labelledby="about-heading"
+    >
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        <div className="mb-10 max-w-2xl space-y-2">
+          <h2
+            id="about-heading"
+            className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-content-primary"
+          >
+            About &amp; Engineering Focus
+          </h2>
+          <p className="text-sm sm:text-base text-content-secondary">
+            Working across software development, e-commerce solutions, and modern full-stack web applications.
           </p>
         </div>
 
-        {/* Content Grid */}
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-20 items-start w-full">
-          {/* Left Column: Narrative & Principles */}
-          <div className="lg:col-span-7 xl:col-span-7 2xl:col-span-8 space-y-8">
-            <div className="space-y-4 text-base sm:text-lg xl:text-xl text-content-secondary leading-relaxed font-normal max-w-4xl">
-              <p>
-                I am an <strong className="text-content-primary font-semibold">Associate Software Engineer (L1) at Arizon Digital</strong> based in Chennai, India. My journey began as a frontend engineering intern, where I quickly took ownership of production storefront features and transitioned into an engineering role.
-              </p>
-              <p>
-                In my current work, I specialize in building high-performance headless e-commerce storefronts using <strong className="text-content-primary font-semibold">Next.js, React, TypeScript, BigCommerce Catalyst</strong>, and the <strong className="text-content-primary font-semibold">Makeswift CMS</strong> visual builder. I bridge the gap between composable commerce backends and snappy, accessible user interfaces.
-              </p>
-              <p>
-                Beyond daily production delivery, I continuously deepen my full-stack capabilities—exploring advanced server actions, resilient edge API architectures, database design, and automated CI/CD workflows. In 2026, I was honored with the <strong className="text-content-primary font-semibold">Rock Star Award</strong> at Arizon Digital for consistent ownership and technical contribution.
+        {/* Modern Interactive Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Bento Tile 1: Story & Interactive Principles */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+            className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-surface border border-rule shadow-soft-sm flex flex-col justify-between space-y-6"
+          >
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-accent">
+                <Sparkles size={14} />
+                <span>About {PROFILE.name}</span>
+              </div>
+              <p className="text-sm sm:text-base text-content-secondary leading-relaxed">
+                {PROFILE.summary}
               </p>
             </div>
 
-            {/* Principles */}
-            <div className="space-y-4 pt-2">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-content-secondary">
-                Core Engineering Principles
-              </h3>
-              <div className="space-y-3.5 max-w-4xl">
-                {principles.map((item) => (
-                  <div
-                    key={item.num}
-                    className="p-5 sm:p-6 rounded-xl bg-surface border border-rule hover:border-accent/40 shadow-soft-sm transition-all"
+            {/* Interactive Principle Selector */}
+            <div className="space-y-2.5 pt-2 border-t border-rule">
+              {principles.map((item, idx) => {
+                const isSelected = activePrinciple === idx;
+                return (
+                  <button
+                    key={item.title}
+                    type="button"
+                    onClick={() => setActivePrinciple(idx)}
+                    className={`w-full text-left p-4 rounded-xl border transition-colors duration-150 ${
+                      isSelected
+                        ? "bg-accent-soft border-accent/40"
+                        : "bg-surface-muted/40 border-rule-subtle hover:border-rule"
+                    }`}
                   >
-                    <div className="flex items-baseline gap-3 mb-1.5">
-                      <span className="font-mono text-xs font-bold text-accent">
-                        {item.num}.
-                      </span>
-                      <h4 className="text-base sm:text-lg font-semibold text-content-primary">
-                        {item.title}
-                      </h4>
+                    <div className="text-sm font-semibold text-content-primary">
+                      {item.title}
                     </div>
-                    <p className="text-sm sm:text-base text-content-secondary leading-relaxed pl-7 font-normal">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
+                    {isSelected && (
+                      <p className="text-xs sm:text-sm text-content-secondary mt-1.5 leading-relaxed">
+                        {item.description}
+                      </p>
+                    )}
+                  </button>
+                );
+              })}
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right Column: Editorial Profile & Facts */}
-          <div className="lg:col-span-5 xl:col-span-5 2xl:col-span-4 space-y-6 w-full">
-            <div className="p-6 sm:p-8 rounded-2xl bg-surface border border-rule shadow-soft-md space-y-6">
-              {/* Profile Monogram */}
-              <div className="flex items-center gap-4 pb-5 border-b border-rule">
-                <div className="w-14 h-14 rounded-xl bg-surface-muted border border-rule-subtle flex items-center justify-center font-mono font-bold text-accent text-xl shadow-sm">
-                  KC
+          {/* Bento Tile 2: Dynamic Metrics & Workflow Tile */}
+          <div className="lg:col-span-5 grid grid-cols-2 gap-5">
+            {/* Dynamic Experience Counter */}
+            <motion.div
+              whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+              transition={{ duration: 0.18 }}
+              className="p-5 sm:p-6 rounded-2xl bg-surface border border-rule shadow-soft-sm flex flex-col justify-between"
+            >
+              <div className="p-2.5 w-fit rounded-xl bg-accent-soft text-accent">
+                <Clock size={18} />
+              </div>
+              <div className="pt-6">
+                <div className="font-display text-xl sm:text-2xl font-bold text-content-primary">
+                  {dynamicDuration}
                 </div>
-                <div>
-                  <h3 className="text-lg sm:text-xl font-bold text-content-primary tracking-tight">{PROFILE.name}</h3>
-                  <p className="text-xs sm:text-sm text-accent font-semibold">{PROFILE.role}</p>
-                  <p className="text-xs text-content-secondary mt-0.5">Arizon Digital · Chennai, India</p>
+                <div className="text-xs text-content-secondary mt-1">
+                  Dynamic employment duration
                 </div>
               </div>
+            </motion.div>
 
-              {/* Verified Facts List */}
-              <div className="space-y-3.5 text-sm sm:text-base">
-                <div className="flex items-start justify-between py-1.5 border-b border-rule-subtle">
-                  <span className="text-content-secondary flex items-center gap-2">
-                    <Building2 size={16} className="text-accent" />
-                    Organization
-                  </span>
-                  <span className="text-content-primary font-semibold text-right">Arizon Digital</span>
+            {/* Shipped Apps */}
+            <motion.div
+              whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+              transition={{ duration: 0.18 }}
+              className="p-5 sm:p-6 rounded-2xl bg-surface border border-rule shadow-soft-sm flex flex-col justify-between"
+            >
+              <div className="p-2.5 w-fit rounded-xl bg-accent-secondary/10 text-accent-secondary">
+                <Layers size={18} />
+              </div>
+              <div className="pt-6">
+                <div className="font-display text-xl sm:text-2xl font-bold text-content-primary">
+                  {PROJECTS.length} Projects
                 </div>
-
-                <div className="flex items-start justify-between py-1.5 border-b border-rule-subtle">
-                  <span className="text-content-secondary flex items-center gap-2">
-                    <Award size={16} className="text-amber-400" />
-                    Recognition
-                  </span>
-                  <span className="text-amber-400 font-semibold text-right">Rock Star Award (2026)</span>
-                </div>
-
-                <div className="flex items-start justify-between py-1.5 border-b border-rule-subtle">
-                  <span className="text-content-secondary flex items-center gap-2">
-                    <GraduationCap size={16} className="text-content-secondary" />
-                    Education
-                  </span>
-                  <span className="text-content-primary font-semibold text-right">B.Sc. CS · First Class (75%)</span>
-                </div>
-
-                <div className="flex items-start justify-between py-1.5 border-b border-rule-subtle">
-                  <span className="text-content-secondary flex items-center gap-2">
-                    <MapPin size={16} className="text-accent" />
-                    Location
-                  </span>
-                  <span className="text-content-primary font-medium text-right">Chennai, Tamil Nadu, India</span>
-                </div>
-
-                <div className="flex items-start justify-between py-1.5">
-                  <span className="text-content-secondary flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-accent" />
-                    Availability
-                  </span>
-                  <span className="text-accent font-semibold text-right">{PROFILE.availability || "Open to Opportunities"}</span>
+                <div className="text-xs text-content-secondary mt-1">
+                  {totalSkillsCount} verified skills
                 </div>
               </div>
+            </motion.div>
 
-              {/* CV Action */}
-              {PROFILE.resumeUrl && (
-                <div className="pt-2">
-                  <a
-                    href={PROFILE.resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-background hover:bg-surface-muted border border-rule text-sm font-semibold text-content-primary hover:text-accent transition-all shadow-soft-sm"
-                  >
-                    <FileText size={16} className="text-accent" />
-                    <span>Download Curriculum Vitae</span>
-                    <ArrowUpRight size={14} className="text-content-muted" />
-                  </a>
+            {/* AI-Powered Development Workflow Highlight */}
+            <motion.div
+              whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+              transition={{ duration: 0.18 }}
+              className="col-span-2 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-surface via-surface to-accent-soft border border-accent/30 shadow-soft-sm flex flex-col justify-between space-y-3"
+            >
+              <div className="flex items-center justify-between">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-accent-secondary">
+                  <Workflow size={15} />
+                  <span>AI-Powered Development Workflow</span>
                 </div>
-              )}
-            </div>
+                <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-accent/15 text-accent">
+                  Tooling
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-content-secondary leading-relaxed">
+                Applying Cursor, OpenAI Codex, Claude Code, GitHub Copilot, and Google Antigravity for architecture planning, code review, debugging, and refactoring.
+              </p>
+            </motion.div>
+
+            {/* Rock Star Award */}
+            <motion.div
+              whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+              transition={{ duration: 0.18 }}
+              className="col-span-2 p-5 rounded-2xl bg-surface border border-rule shadow-soft-sm flex items-center gap-4"
+            >
+              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 shrink-0">
+                <Award size={20} />
+              </div>
+              <div>
+                <div className="text-sm font-semibold text-content-primary">
+                  Rock Star Award · Arizon Digital (2026)
+                </div>
+                <div className="text-xs text-content-secondary mt-0.5">
+                  Recognized for ownership and dependable client delivery.
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>

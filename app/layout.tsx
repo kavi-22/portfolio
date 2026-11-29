@@ -5,8 +5,8 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0A0F1D" },
-    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
+    { media: "(prefers-color-scheme: dark)", color: "#07080F" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F7FB" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -19,19 +19,20 @@ export const metadata: Metadata = {
     default: `${PROFILE.name} | ${PROFILE.role}`,
     template: `%s | ${PROFILE.name}`,
   },
-  description: `${PROFILE.name} is an ${PROFILE.role} at Arizon Digital specializing in React, Next.js, TypeScript, and modern headless e-commerce architectures.`,
+  description: `${PROFILE.name} is a Software Developer at Arizon Digital working across software development, e-commerce development, web development, and full-stack engineering.`,
   keywords: [
     "Kaviyarasu C",
-    "Associate Software Engineer",
-    "Full Stack Software Engineer",
-    "Frontend Engineer",
-    "React Developer",
-    "Next.js Developer",
+    "Software Developer",
+    "Full Stack Engineering",
+    "E-Commerce Development",
+    "Web Development",
+    "React.js",
+    "Next.js",
     "Headless Commerce",
     "BigCommerce Catalyst",
-    "Makeswift CMS",
+    "Makeswift",
     "TypeScript",
-    "Tailwind CSS",
+    "Node.js",
   ],
   authors: [{ name: PROFILE.name, url: PROFILE.social.github }],
   creator: PROFILE.name,
@@ -81,8 +82,12 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+          rel="stylesheet"
+        />
         {/* Anti-flash inline theme initializer */}
         <script
           dangerouslySetInnerHTML={{
@@ -90,16 +95,16 @@ export default function RootLayout({
               (function() {
                 try {
                   var saved = localStorage.getItem('theme');
-                  if (saved === 'dark') {
-                    document.documentElement.classList.add('dark');
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                  } else {
+                  if (saved === 'light') {
                     document.documentElement.classList.remove('dark');
                     document.documentElement.setAttribute('data-theme', 'light');
+                  } else {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.setAttribute('data-theme', 'dark');
                   }
                 } catch (e) {
-                  document.documentElement.classList.remove('dark');
-                  document.documentElement.setAttribute('data-theme', 'light');
+                  document.documentElement.classList.add('dark');
+                  document.documentElement.setAttribute('data-theme', 'dark');
                 }
               })();
             `,

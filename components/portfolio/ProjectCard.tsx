@@ -1,48 +1,33 @@
 "use client";
 
 import React from "react";
-import { ExternalLink, Github, ArrowRight, CloudRain, Calculator, Laptop, Sparkles } from "lucide-react";
+import { ArrowUpRight, Github, CloudRain, Calculator, Layers } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Project } from "@/types/portfolio";
 
 interface ProjectCardProps {
   project: Project;
   index: number;
   onOpenModal: (project: Project) => void;
-  variant?: "featured" | "standard";
 }
 
-export default function ProjectCard({
-  project,
-  index,
-  onOpenModal,
-}: ProjectCardProps) {
-  // Render authentic UI visual preview canvas based on project id
-  const renderVisualCanvas = () => {
+export default function ProjectCard({ project, index, onOpenModal }: ProjectCardProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  const renderPreview = () => {
     if (project.id === "weather-pro") {
       return (
-        <div className="relative h-48 sm:h-52 lg:h-56 w-full rounded-xl bg-gradient-to-tr from-accent/10 via-surface to-surface-muted/60 border border-rule overflow-hidden p-5 sm:p-6 flex flex-col justify-between group-hover:border-accent/40 transition-colors shadow-soft-sm">
-          <div className="relative z-10 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-              <span className="text-[11px] sm:text-xs font-mono text-accent font-bold">OPENWEATHER LIVE</span>
-            </div>
-            <span className="text-[11px] sm:text-xs font-mono text-content-secondary">LAT: 13.0827° N · CHENNAI</span>
+        <div className="aspect-[16/10] w-full rounded-xl bg-gradient-to-br from-accent/15 via-surface-elevated to-accent-secondary/10 border border-rule p-5 flex flex-col justify-between overflow-hidden">
+          <div className="flex items-center justify-between text-xs text-content-secondary">
+            <span>Chennai, IN</span>
+            <span className="text-accent-secondary font-medium">OpenWeather API</span>
           </div>
-
-          <div className="relative z-10 flex items-baseline justify-between my-2">
+          <div className="flex items-end justify-between">
             <div>
-              <div className="text-3xl sm:text-4xl lg:text-5xl font-bold text-content-primary tracking-tight">28°C</div>
-              <div className="text-xs sm:text-sm text-content-secondary font-medium mt-1">Scattered Clouds · Humid</div>
+              <div className="font-display text-3xl font-bold tracking-tight text-content-primary">28°C</div>
+              <div className="text-xs text-content-secondary mt-0.5">5-day forecast &amp; geolocation</div>
             </div>
-            <div className="p-3 sm:p-3.5 rounded-xl bg-accent/10 border border-accent/20 text-accent">
-              <CloudRain size={28} />
-            </div>
-          </div>
-
-          <div className="relative z-10 grid grid-cols-3 gap-2 pt-2.5 border-t border-rule text-[11px] sm:text-xs text-content-secondary">
-            <div>Humidity: <span className="text-content-primary font-semibold">68%</span></div>
-            <div>Wind: <span className="text-content-primary font-semibold">12 km/h</span></div>
-            <div className="text-right">Pressure: <span className="text-content-primary font-semibold">1012 hPa</span></div>
+            <CloudRain size={26} className="text-accent-secondary" />
           </div>
         </div>
       );
@@ -50,170 +35,123 @@ export default function ProjectCard({
 
     if (project.id === "grade-calculator-pro") {
       return (
-        <div className="relative h-48 sm:h-52 lg:h-56 w-full rounded-xl bg-gradient-to-tr from-accent/10 via-surface to-surface-muted/60 border border-rule overflow-hidden p-5 sm:p-6 flex flex-col justify-between group-hover:border-accent/40 transition-colors shadow-soft-sm">
-          <div className="relative z-10 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-accent" />
-              <span className="text-[11px] sm:text-xs font-mono text-accent font-bold">COMPUTATIONAL MATRIX</span>
-            </div>
-            <span className="text-[11px] sm:text-xs font-mono text-content-secondary">SCALE: 10.0 / 4.0</span>
+        <div className="aspect-[16/10] w-full rounded-xl bg-gradient-to-br from-accent/15 via-surface-elevated to-accent-secondary/10 border border-rule p-5 flex flex-col justify-between overflow-hidden">
+          <div className="flex items-center justify-between text-xs text-content-secondary">
+            <span>Scale 10.0 / 4.0</span>
+            <span className="text-accent font-medium">PDF Export</span>
           </div>
-
-          <div className="relative z-10 flex items-baseline justify-between my-2">
+          <div className="flex items-end justify-between">
             <div>
-              <div className="text-3xl sm:text-4xl lg:text-5xl font-bold text-content-primary tracking-tight">
-                8.75 <span className="text-sm sm:text-base font-semibold text-accent">CGPA</span>
-              </div>
-              <div className="text-xs sm:text-sm text-content-secondary font-medium mt-1">First Class Distinction</div>
+              <div className="font-display text-3xl font-bold tracking-tight text-content-primary">8.75</div>
+              <div className="text-xs text-content-secondary mt-0.5">Weighted CGPA engine</div>
             </div>
-            <div className="p-3 sm:p-3.5 rounded-xl bg-accent/10 border border-accent/20 text-accent">
-              <Calculator size={28} />
-            </div>
-          </div>
-
-          <div className="relative z-10 flex items-center justify-between pt-2.5 border-t border-rule text-[11px] sm:text-xs text-content-secondary">
-            <span>6 Courses Evaluated</span>
-            <span className="px-2 py-0.5 rounded bg-surface-muted text-content-primary font-semibold">
-              PDF Export Ready
-            </span>
+            <Calculator size={26} className="text-accent" />
           </div>
         </div>
       );
     }
 
-    // Default: Developer Portfolio
     return (
-      <div className="relative h-48 sm:h-52 lg:h-56 w-full rounded-xl bg-gradient-to-tr from-accent/10 via-surface to-surface-muted/60 border border-rule overflow-hidden p-5 sm:p-6 flex flex-col justify-between group-hover:border-accent/40 transition-colors shadow-soft-sm">
-        <div className="relative z-10 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-accent" />
-            <span className="text-[11px] sm:text-xs font-mono text-accent font-bold">NEXT.JS 15 APP ROUTER</span>
-          </div>
-          <span className="text-[11px] sm:text-xs font-mono text-content-secondary">REACT 19 · TS 5</span>
+      <div className="aspect-[16/10] w-full rounded-xl bg-gradient-to-br from-accent/15 via-surface-elevated to-accent-secondary/10 border border-rule p-5 flex flex-col justify-between overflow-hidden">
+        <div className="flex items-center justify-between text-xs text-content-secondary">
+          <span>Next.js 15</span>
+          <span className="text-accent-secondary font-medium">Resend API</span>
         </div>
-
-        <div className="relative z-10 flex items-baseline justify-between my-2">
+        <div className="flex items-end justify-between">
           <div>
-            <div className="text-2xl sm:text-3xl font-bold text-content-primary tracking-tight">Software Portfolio</div>
-            <div className="text-xs sm:text-sm text-content-secondary font-medium mt-1">Resend Serverless Handler &amp; WCAG 2.2</div>
+            <div className="font-display text-xl font-bold tracking-tight text-content-primary">Portfolio System</div>
+            <div className="text-xs text-content-secondary mt-0.5">Typed config &amp; case studies</div>
           </div>
-          <div className="p-3 sm:p-3.5 rounded-xl bg-accent/10 border border-accent/20 text-accent">
-            <Laptop size={28} />
-          </div>
-        </div>
-
-        <div className="relative z-10 flex items-center justify-between pt-2.5 border-t border-rule text-[11px] sm:text-xs text-content-secondary">
-          <span>Route: /api/contact</span>
-          <span className="px-2 py-0.5 rounded bg-surface-muted text-content-primary font-semibold">
-            Zero Layout Shift
-          </span>
+          <Layers size={26} className="text-accent" />
         </div>
       </div>
     );
   };
 
   return (
-    <article className="group relative flex flex-col justify-between rounded-2xl bg-surface border border-rule hover:border-accent/40 hover:shadow-soft-md transition-all duration-300 overflow-hidden p-6 sm:p-7 xl:p-8 shadow-soft-sm w-full h-full">
-      <div className="space-y-4">
-        {/* Visual Canvas Mockup */}
-        <div className="mb-2">
-          {renderVisualCanvas()}
+    <motion.article
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.35, delay: index * 0.06, ease: [0.23, 1, 0.32, 1] }}
+      whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+      className="group flex flex-col h-full p-5 rounded-2xl bg-surface border border-rule hover:border-accent/45 shadow-soft-sm hover:shadow-soft-hover transition-[border-color,box-shadow] duration-200"
+    >
+      <button
+        type="button"
+        onClick={() => onOpenModal(project)}
+        className="w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xl"
+        aria-label={`Read case study for ${project.title}`}
+      >
+        {renderPreview()}
+      </button>
+
+      <div className="pt-4 flex-1 flex flex-col justify-between space-y-4">
+        <div className="space-y-2">
+          <div className="flex items-baseline justify-between gap-2">
+            <h3 className="text-lg font-semibold text-content-primary group-hover:text-accent transition-colors duration-150">
+              <button
+                type="button"
+                onClick={() => onOpenModal(project)}
+                className="text-left focus:outline-none"
+              >
+                {project.title}
+              </button>
+            </h3>
+            <span className="text-xs text-content-muted shrink-0">{project.completionDate}</span>
+          </div>
+
+          <p className="text-sm text-content-secondary leading-relaxed">
+            {project.tagline}
+          </p>
+
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {project.tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="text-xs text-content-secondary bg-surface-muted px-2.5 py-0.5 rounded-lg"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-accent">
-            0{index + 1} · {project.categoryLabel}
-          </span>
-          {project.featured && (
-            <span className="inline-flex items-center gap-1 text-xs text-content-secondary font-medium">
-              <Sparkles size={12} className="text-accent" />
-              Featured
-            </span>
-          )}
-        </div>
+        <div className="pt-3 border-t border-rule flex items-center justify-between text-xs sm:text-sm">
+          <button
+            type="button"
+            onClick={() => onOpenModal(project)}
+            className="font-medium text-content-primary hover:text-accent transition-colors duration-150"
+          >
+            View case study
+          </button>
 
-        <h3 className="text-xl sm:text-2xl font-bold text-content-primary group-hover:text-accent transition-colors tracking-tight">
-          {project.title}
-        </h3>
-
-        <p className="text-xs sm:text-sm text-content-primary font-medium">
-          {project.tagline}
-        </p>
-
-        <p className="text-xs sm:text-sm text-content-secondary leading-relaxed line-clamp-3 font-normal">
-          {project.description}
-        </p>
-
-        {/* Tech Badges */}
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {project.technologies.slice(0, 4).map((tech) => (
-            <span
-              key={tech}
-              className="px-2.5 py-1 rounded bg-background border border-rule text-xs font-medium text-content-primary"
-            >
-              {tech}
-            </span>
-          ))}
-          {project.technologies.length > 4 && (
-            <span className="px-2 py-1 rounded bg-surface-muted text-xs font-mono text-content-muted">
-              +{project.technologies.length - 4}
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* Action Links Bar */}
-      <div className="pt-5 mt-5 border-t border-rule flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={() => onOpenModal(project)}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-accent hover:text-accent-hover transition-colors group/btn focus:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded py-1"
-        >
-          <span>Case Study</span>
-          <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
-        </button>
-
-        <div className="flex items-center gap-2">
-          {project.v1GithubUrl && (
-            <a
-              href={project.v1GithubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-2 py-1 rounded bg-background hover:bg-surface-muted border border-rule text-xs font-mono text-content-secondary hover:text-content-primary transition-colors"
-              title={`Legacy v1 Repo: ${project.v1Title || "v1"}`}
-              aria-label={`Legacy v1 repository for ${project.title}`}
-            >
-              v1
-            </a>
-          )}
-
-          {project.githubUrl && project.githubUrl !== "#" && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-background hover:bg-surface-muted border border-rule text-content-primary hover:text-accent transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-accent shadow-soft-sm"
-              aria-label={`Source code for ${project.title}`}
-              title="View GitHub Repository"
-            >
-              <Github size={16} />
-            </a>
-          )}
-
-          {project.liveUrl && project.liveUrl !== "#" && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm focus:outline-none focus-visible:ring-1 focus-visible:ring-accent"
-              aria-label={`Open live demonstration for ${project.title}`}
-            >
-              <span>Live Demo</span>
-              <ExternalLink size={13} />
-            </a>
-          )}
+          <div className="flex items-center gap-3">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} source code on GitHub`}
+                className="text-content-secondary hover:text-content-primary transition-colors duration-150"
+              >
+                <Github size={15} />
+              </a>
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-accent hover:text-accent-hover transition-colors duration-150"
+              >
+                <span>Live</span>
+                <ArrowUpRight size={14} />
+              </a>
+            )}
+          </div>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

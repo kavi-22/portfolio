@@ -11,29 +11,28 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: "light",
+  theme: "dark",
   toggleTheme: () => {},
   setTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
+  const [theme, setThemeState] = useState<Theme>("dark");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Read persisted theme or default to light (Carex UX theme)
+    // Read persisted theme or default to dark (#1C1C22)
     try {
       const savedTheme = localStorage.getItem("theme") as Theme | null;
       if (savedTheme === "light" || savedTheme === "dark") {
         setThemeState(savedTheme);
         applyTheme(savedTheme);
       } else {
-        // Default is light per Carex design reference
-        setThemeState("light");
-        applyTheme("light");
+        setThemeState("dark");
+        applyTheme("dark");
       }
     } catch {
-      applyTheme("light");
+      applyTheme("dark");
     }
     setMounted(true);
   }, []);

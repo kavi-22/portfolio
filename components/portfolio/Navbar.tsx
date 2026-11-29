@@ -1,38 +1,44 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Menu, X, FileText, ArrowUpRight, Send, Sun, Moon } from "lucide-react";
-import { PROFILE } from "@/data/profile";
+import { Menu, X, Sun, Moon, Sparkles } from "lucide-react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { NAV_LINKS } from "@/data/social";
+import { PROFILE } from "@/data/profile";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { theme, toggleTheme } = useTheme();
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      const sections = NAV_LINKS.map((link) => link.href.replace("#", ""));
-      const scrollPosition = window.scrollY + 140;
+      if (window.scrollY < 160) {
+        setActiveSection("home");
+        return;
+      }
+
+      const sections = NAV_LINKS.map((link) => link.href.replace("#", "")).filter(Boolean);
+      const scrollPosition = window.scrollY + 180;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const sectionEl = document.getElementById(sections[i]);
-        if (sectionEl) {
-          const top = sectionEl.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(sections[i]);
-            return;
-          }
+        if (sectionEl && scrollPosition >= sectionEl.offsetTop) {
+          setActiveSection(sections[i]);
+          return;
         }
-      }
-      if (window.scrollY < 200) {
-        setActiveSection("");
       }
     };
 
@@ -41,7 +47,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock scroll on mobile menu open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -63,6 +68,11 @@ export default function Navbar() {
 
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
+    if (href === "#") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setActiveSection("");
+      return;
+    }
     const targetId = href.replace("#", "");
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
@@ -71,172 +81,42 @@ export default function Navbar() {
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-background/90 backdrop-blur-xl border-b border-rule py-3 shadow-soft-sm"
-          : "bg-transparent py-5 sm:py-6"
-      }`}
-    >
-      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 flex items-center justify-between">
-        {/* Brand Monogram & Name */}
-        <a
-          href="#"
-          className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg p-1"
-          aria-label={`${PROFILE.name} - Back to top`}
+    <header className="fixed top-0 left-0 right-0 z-50">
+      {/* Top Scroll Progress Beam */}
+      <motion.div
+        style={{ scaleX }}
+        className="h-[2px] w-full bg-gradient-to-r from-accent via-accent-secondary to-accent origin-left"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-3">
+        <div
+          className={`flex items-center justify-between px-4 sm:px-6 py-2.5 rounded-2xl transition-[background-color,border-color,box-shadow] duration-200 ${
+            scrolled
+              ? "bg-surface/85 backdrop-blur-xl border border-rule shadow-soft-md"
+              : "bg-surface/50 backdrop-blur-md border border-rule-subtle"
+          }`}
         >
-          <div className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-surface border border-rule group-hover:border-accent transition-colors duration-300 shadow-soft-sm">
-            <span className="font-mono text-xs font-bold tracking-tight text-content-primary group-hover:text-accent transition-colors">
-              {PROFILE.name.charAt(0)}
-            </span>
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-accent ring-2 ring-background" />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-semibold tracking-tight text-content-primary group-hover:text-accent transition-colors">
-              {PROFILE.name}
-            </span>
-            <span className="text-[11px] text-content-secondary font-normal -mt-0.5 hidden xs:inline-block">
-              Associate Software Engineer
-            </span>
-          </div>
-        </a>
-
-        {/* Center Desktop Navigation Pill */}
-        <nav
-          className="hidden md:flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-surface/90 border border-rule shadow-soft-sm backdrop-blur-md"
-          aria-label="Main Navigation"
-        >
-          {NAV_LINKS.map((link) => {
-            const sectionId = link.href.replace("#", "");
-            const isActive = activeSection === sectionId;
-            return (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }}
-                className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  isActive
-                    ? "text-white bg-accent shadow-sm font-semibold"
-                    : "text-content-secondary hover:text-content-primary hover:bg-surface-muted/60"
-                }`}
-              >
-                {link.label}
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* Right Desktop Actions & Theme Toggle */}
-        <div className="hidden md:flex items-center gap-3">
-          {/* Theme Toggle Button */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="p-2 rounded-full bg-surface hover:bg-surface-muted/70 border border-rule text-content-secondary hover:text-accent transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-soft-sm"
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-          >
-            {theme === "dark" ? (
-              <Sun size={15} className="text-amber-400 transition-transform duration-200 hover:rotate-45" />
-            ) : (
-              <Moon size={15} className="text-accent transition-transform duration-200 hover:-rotate-12" />
-            )}
-          </button>
-
-          {PROFILE.resumeUrl && (
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface hover:bg-surface-muted/70 border border-rule text-xs font-medium text-content-secondary hover:text-content-primary transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-soft-sm"
-              aria-label="View Resume (opens in new tab)"
-            >
-              <FileText size={13} className="text-accent" />
-              <span>Resume</span>
-              <ArrowUpRight size={11} className="text-content-muted" />
-            </a>
-          )}
-
+          {/* Brand Logo */}
           <a
-            href="#contact"
+            href="#"
             onClick={(e) => {
               e.preventDefault();
-              handleNavClick("#contact");
+              handleNavClick("#");
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-accent hover:bg-accent-hover text-white font-medium text-xs transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
           >
-            <span>Let&apos;s Connect</span>
-            <Send size={11} />
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-accent to-accent-secondary text-white font-display font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-150">
+              K
+            </span>
+            <span className="font-display font-bold text-sm sm:text-base tracking-tight text-content-primary">
+              {PROFILE.name}
+            </span>
           </a>
-        </div>
 
-        {/* Mobile Header Controls */}
-        <div className="flex md:hidden items-center gap-2">
-          {/* Mobile Theme Toggle */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="p-2 rounded-lg bg-surface border border-rule text-content-secondary hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-soft-sm"
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-          >
-            {theme === "dark" ? (
-              <Sun size={16} className="text-amber-400" />
-            ) : (
-              <Moon size={16} className="text-accent" />
-            )}
-          </button>
-
-          {PROFILE.resumeUrl && (
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface border border-rule text-[11px] font-medium text-content-primary shadow-soft-sm"
-              aria-label="View Resume"
-            >
-              <FileText size={12} className="text-accent" />
-              <span>Resume</span>
-            </a>
-          )}
-
-          <button
-            ref={menuButtonRef}
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg bg-surface border border-rule text-content-primary hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-soft-sm"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav-menu"
-          >
-            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Accessible Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-nav-menu"
-          ref={mobileMenuRef}
-          className="fixed inset-0 top-[60px] z-40 bg-background/98 backdrop-blur-2xl border-t border-rule p-6 flex flex-col justify-between md:hidden overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile Navigation Menu"
-        >
-          <div className="space-y-1.5 py-2">
-            <div className="flex items-center justify-between px-3 pb-2">
-              <span className="text-[11px] tracking-wider uppercase text-content-secondary font-medium">
-                Navigation
-              </span>
-              <span className="text-xs font-mono text-accent">
-                {theme === "dark" ? "Dark Mode" : "Light Mode"}
-              </span>
-            </div>
+          {/* Desktop Navigation with Animated Pill */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Main Navigation">
             {NAV_LINKS.map((link) => {
-              const sectionId = link.href.replace("#", "");
+              const sectionId = link.href === "#" ? "home" : link.href.replace("#", "");
               const isActive = activeSection === sectionId;
               return (
                 <a
@@ -246,61 +126,109 @@ export default function Navbar() {
                     e.preventDefault();
                     handleNavClick(link.href);
                   }}
-                  className={`block px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                  className={`relative px-3.5 py-1.5 rounded-xl text-xs lg:text-sm font-medium transition-colors duration-150 ${
                     isActive
-                      ? "bg-accent text-white shadow-sm font-semibold"
-                      : "text-content-primary hover:bg-surface-muted/60"
+                      ? "text-content-primary"
+                      : "text-content-secondary hover:text-content-primary"
                   }`}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-accent-soft border border-accent/25 -z-10"
+                    />
+                  )}
                   {link.label}
                 </a>
               );
             })}
-          </div>
+          </nav>
 
-          <div className="pt-6 border-t border-rule space-y-3 pb-6">
+          {/* Desktop Right Actions */}
+          <div className="hidden md:flex items-center gap-2.5">
             <button
               type="button"
               onClick={toggleTheme}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-surface border border-rule text-content-primary font-medium text-sm shadow-soft-sm"
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              className="p-2 rounded-xl bg-surface-muted/70 hover:bg-surface-muted border border-rule text-content-secondary hover:text-accent transition-colors duration-150 active:scale-95"
             >
-              {theme === "dark" ? (
-                <>
-                  <Sun size={15} className="text-amber-400" />
-                  <span>Switch to Light Theme</span>
-                </>
-              ) : (
-                <>
-                  <Moon size={15} className="text-accent" />
-                  <span>Switch to Dark Theme</span>
-                </>
-              )}
+              {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
             </button>
 
-            {PROFILE.resumeUrl && (
-              <a
-                href={PROFILE.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-surface border border-rule text-content-primary font-medium text-sm shadow-soft-sm"
-              >
-                <FileText size={15} className="text-accent" />
-                <span>Download Curriculum Vitae</span>
-                <ArrowUpRight size={13} className="text-content-muted" />
-              </a>
-            )}
             <a
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick("#contact");
               }}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-accent hover:bg-accent-hover text-white font-medium text-sm transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent hover:bg-accent-hover text-white font-medium text-xs lg:text-sm transition-[background-color,transform] duration-150 active:scale-[0.97] shadow-sm"
             >
-              <Send size={15} />
-              <span>Get in Touch</span>
+              <Sparkles size={14} />
+              <span>Let&apos;s connect</span>
             </a>
           </div>
+
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              className="p-2 rounded-xl bg-surface-muted/70 border border-rule text-content-secondary"
+            >
+              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              className="p-2 rounded-xl bg-surface-muted/70 border border-rule text-content-primary"
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden fixed inset-x-4 top-[78px] bg-surface/95 backdrop-blur-xl border border-rule rounded-2xl shadow-soft-md z-40 p-5 flex flex-col gap-2">
+          {NAV_LINKS.map((link) => {
+            const sectionId = link.href === "#" ? "home" : link.href.replace("#", "");
+            const isActive = activeSection === sectionId;
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(link.href);
+                }}
+                className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  isActive
+                    ? "bg-accent-soft text-accent border border-accent/25"
+                    : "text-content-primary hover:bg-surface-muted"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick("#contact");
+            }}
+            className="mt-2 w-full text-center px-4 py-2.5 rounded-xl bg-accent text-white font-medium text-sm active:scale-[0.98] transition-transform duration-150"
+          >
+            Let&apos;s connect
+          </a>
         </div>
       )}
     </header>

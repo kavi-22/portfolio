@@ -4,41 +4,45 @@
 
 @layer base {
   :root {
-    /* Carex UX Case Study Light Theme (Reference Palette) */
-    --bg-main: #F8FAFC;
+    /* Light Mode: Crisp Pearl & Iris Violet + Sky Cyan */
+    --bg-main: #F6F7FB;
     --bg-surface: #FFFFFF;
     --bg-elevated: #FFFFFF;
-    --bg-muted: #F1F5F9;
-    --text-primary: #0F172A;
-    --text-secondary: #64748B;
-    --text-muted: #94A3B8;
-    --accent: #2563EB;
-    --accent-hover: #1D4ED8;
-    --accent-soft: rgba(37, 99, 235, 0.08);
-    --border: #E2E8F0;
-    --border-subtle: #F1F5F9;
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 0 0 1px #E2E8F0;
-    --shadow-md: 0 10px 25px -4px rgba(37, 99, 235, 0.07), 0 0 0 1px #E2E8F0;
-    --shadow-hover: 0 20px 35px -6px rgba(37, 99, 235, 0.14), 0 0 0 1px rgba(37, 99, 235, 0.3);
+    --bg-muted: #ECEFF7;
+    --text-primary: #0F1222;
+    --text-secondary: #525B75;
+    --text-muted: #848DA8;
+    --accent: #6246EA;
+    --accent-hover: #5034D4;
+    --accent-secondary: #0284C7;
+    --accent-soft: rgba(98, 70, 234, 0.10);
+    --border: rgba(15, 18, 34, 0.10);
+    --border-subtle: rgba(15, 18, 34, 0.05);
+    --shadow-sm: 0 2px 6px rgba(15, 18, 34, 0.04);
+    --shadow-md: 0 12px 30px -6px rgba(98, 70, 234, 0.10);
+    --shadow-hover: 0 20px 40px -8px rgba(98, 70, 234, 0.18);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .dark {
-    /* Carex Dark Complement (Deep Oceanic Slate) */
-    --bg-main: #0A0F1D;
-    --bg-surface: #111A2E;
-    --bg-elevated: #18233C;
-    --bg-muted: #152037;
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --text-muted: #64748B;
-    --accent: #38BDF8;
-    --accent-hover: #60A5FA;
-    --accent-soft: rgba(56, 189, 248, 0.12);
-    --border: rgba(255, 255, 255, 0.08);
-    --border-subtle: rgba(255, 255, 255, 0.04);
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.08);
-    --shadow-md: 0 10px 30px -4px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.09);
-    --shadow-hover: 0 20px 40px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.35);
+    /* Dark Mode (Default): Obsidian Indigo & Electric Violet + Cyan */
+    --bg-main: #07080F;
+    --bg-surface: #101322;
+    --bg-elevated: #171C32;
+    --bg-muted: #14182B;
+    --text-primary: #F4F6FB;
+    --text-secondary: #9AA3BD;
+    --text-muted: #66708D;
+    --accent: #7C5CFF;
+    --accent-hover: #9175FF;
+    --accent-secondary: #00E5FF;
+    --accent-soft: rgba(124, 92, 255, 0.14);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-subtle: rgba(255, 255, 255, 0.05);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 16px 36px -8px rgba(0, 0, 0, 0.55);
+    --shadow-hover: 0 22px 44px -8px rgba(124, 92, 255, 0.22);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   html {
@@ -76,16 +80,8 @@
 }
 
 @layer utilities {
-  .text-accent-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-[#7388FF];
-  }
-
-  .editorial-card {
-    @apply bg-surface border border-rule rounded-2xl shadow-soft-sm transition-all duration-200;
-  }
-
-  .editorial-pill {
-    @apply px-3 py-1.5 rounded-full text-xs font-medium bg-surface-muted/60 text-content-primary border border-rule transition-colors;
+  .font-display {
+    font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
   }
 }
 

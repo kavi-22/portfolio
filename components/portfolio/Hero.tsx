@@ -1,11 +1,46 @@
 "use client";
 
-import React from "react";
-import { ArrowRight, Mail, FileText, Github, Linkedin, Award, MapPin, Sparkles } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { ArrowRight, Download, Github, Linkedin, Mail, ChevronDown } from "lucide-react";
+import { motion, AnimatePresence, useMotionValue, useMotionTemplate, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/data/profile";
+import { EXPERIENCES } from "@/data/experience";
+import { getDynamicExperienceLabel, getDynamicExperienceShort } from "@/lib/experience";
 import ProtectedProfileImage from "@/components/portfolio/ProtectedProfileImage";
 
+const DYNAMIC_FOCUS_AREAS = [
+  "Software Development",
+  "E-Commerce & Headless Commerce",
+  "Web Development & UI Systems",
+  "Full Stack Engineering",
+];
+
 export default function Hero() {
+  const prefersReducedMotion = useReducedMotion();
+  const [focusIndex, setFocusIndex] = useState(0);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const dynamicExperienceShort = getDynamicExperienceShort(EXPERIENCES);
+  const dynamicExperienceFull = getDynamicExperienceLabel(EXPERIENCES);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const interval = setInterval(() => {
+      setFocusIndex((prev) => (prev + 1) % DYNAMIC_FOCUS_AREAS.length);
+    }, 3200);
+    return () => clearInterval(interval);
+  }, [prefersReducedMotion]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (prefersReducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
+  };
+
+  const spotlightBg = useMotionTemplate`radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(124, 92, 255, 0.14), rgba(0, 229, 255, 0.05) 40%, transparent 75%)`;
+
   const handleScrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -14,92 +49,100 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative pt-32 pb-14 md:pt-36 md:pb-20 overflow-hidden w-full" aria-labelledby="hero-title">
-      {/* Carex Style Luminous Ambient Glow */}
-      <div 
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[480px] pointer-events-none opacity-60 dark:opacity-25"
-        style={{
-          background: "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(37, 99, 235, 0.18), transparent 70%)"
-        }}
+    <section
+      onMouseMove={handleMouseMove}
+      className="relative pt-28 pb-14 sm:pt-36 sm:pb-20 overflow-hidden border-b border-rule"
+      aria-labelledby="hero-title"
+    >
+      {/* Subtle Aurora Mesh & Cursor Spotlight */}
+      <div
+        className="absolute -top-40 left-1/4 w-[500px] h-[500px] rounded-full bg-accent/15 blur-[130px] pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-20 right-1/5 w-[400px] h-[400px] rounded-full bg-accent-secondary/10 blur-[120px] pointer-events-none"
+        aria-hidden="true"
+      />
+      <motion.div
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{ background: spotlightBg }}
         aria-hidden="true"
       />
 
-      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-center w-full">
-          
-          {/* Main Editorial Narrative (Left Column) */}
-          <div className="lg:col-span-7 xl:col-span-7 2xl:col-span-7 space-y-6">
-            
-            {/* Carex-Style Pill Badge (Version / Status Pill) */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-accent/25 text-xs text-content-primary shadow-soft-sm">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left Column */}
+          <div className="lg:col-span-7 space-y-6">
+            {/* Role & Rotating Technical Focus Pill */}
+            <div className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface/90 border border-rule shadow-soft-sm backdrop-blur-md">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-secondary opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-secondary" />
               </span>
-              <span className="text-accent font-semibold">Associate Software Engineer (L1)</span>
-              <span className="text-rule">•</span>
-              <span className="text-content-primary font-medium">Arizon Digital</span>
-              <span className="text-rule">•</span>
-              <span className="text-content-secondary flex items-center gap-1">
-                <MapPin size={12} className="text-accent" />
-                Chennai, India
-              </span>
+              <div className="h-4 overflow-hidden flex items-center">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={DYNAMIC_FOCUS_AREAS[focusIndex]}
+                    initial={prefersReducedMotion ? false : { y: 12, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={prefersReducedMotion ? undefined : { y: -12, opacity: 0 }}
+                    transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+                    className="text-xs font-medium text-content-primary"
+                  >
+                    {DYNAMIC_FOCUS_AREAS[focusIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+              <span className="text-rule">·</span>
+              <span className="text-xs font-semibold text-accent">{dynamicExperienceFull}</span>
             </div>
 
-            {/* Name & Headline */}
-            <div className="space-y-3.5">
+            {/* Display Headline */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+              className="space-y-3"
+            >
+              <p className="text-sm sm:text-base font-medium text-accent">
+                {PROFILE.headline}
+              </p>
               <h1
                 id="hero-title"
-                className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-content-primary leading-[1.08]"
+                className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[62px] font-bold tracking-tight leading-[1.06] text-content-primary"
               >
-                Kaviyarasu <span className="text-accent">C.</span>
+                Hi, I&apos;m {PROFILE.name}. <br />
+                <span className="bg-gradient-to-r from-accent via-[#A18BFF] to-accent-secondary bg-clip-text text-transparent">
+                  Software Developer building scalable web &amp; commerce solutions.
+                </span>
               </h1>
-              <p className="text-xl sm:text-2xl xl:text-3xl font-semibold text-content-primary tracking-tight leading-snug">
-                Full Stack Software Engineer | React, Next.js &amp; Headless Commerce
-              </p>
-            </div>
+            </motion.div>
 
-            {/* Introduction */}
-            <p className="text-base sm:text-lg xl:text-xl text-content-secondary leading-relaxed max-w-3xl font-normal">
-              {PROFILE.introHeadline} Experienced in delivering scalable e-commerce storefronts, reusable component architectures, and robust API integrations.
+            <p className="text-base sm:text-lg text-content-secondary leading-relaxed max-w-[58ch]">
+              {PROFILE.bio}
             </p>
 
-            {/* Core Tech Stack Badges */}
-            <div className="pt-1">
-              <div className="text-xs uppercase tracking-wider text-content-secondary mb-2.5 font-semibold flex items-center gap-1.5">
-                <Sparkles size={13} className="text-accent" />
-                <span>Production Stack &amp; Frameworks</span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {PROFILE.currentlyWorkingWith.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3.5 py-1.5 rounded-xl bg-surface border border-rule text-xs sm:text-sm font-medium text-content-primary hover:border-accent hover:text-accent shadow-soft-sm transition-colors"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+            {/* Core Stack Chips */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              {PROFILE.currentlyWorkingWith.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1.5 rounded-xl bg-surface/80 border border-rule text-xs font-medium text-content-primary hover:border-accent/50 hover:text-accent transition-colors duration-150 shadow-soft-sm"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-3">
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <button
                 type="button"
                 onClick={() => handleScrollTo("projects")}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold text-sm transition-all shadow-md shadow-accent/20 hover:translate-y-[-1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-[#5E42E8] hover:brightness-110 text-white font-semibold text-sm transition-[filter,transform] duration-150 active:scale-[0.97] shadow-soft-md focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <span>View Selected Work</span>
+                <span>Explore projects</span>
                 <ArrowRight size={16} />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleScrollTo("contact")}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface hover:bg-surface-muted/60 border border-rule text-content-primary font-medium text-sm transition-all shadow-soft-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <Mail size={16} className="text-accent" />
-                <span>Get in Touch</span>
               </button>
 
               {PROFILE.resumeUrl && (
@@ -107,86 +150,92 @@ export default function Hero() {
                   href={PROFILE.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface hover:bg-surface-muted/60 border border-rule text-content-secondary hover:text-content-primary font-medium text-sm transition-all shadow-soft-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  aria-label="Download Curriculum Vitae"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface hover:bg-surface-muted border border-rule text-content-primary font-medium text-sm transition-[background-color,border-color,transform] duration-150 active:scale-[0.97] shadow-soft-sm"
                 >
-                  <FileText size={16} className="text-accent" />
-                  <span>Resume</span>
+                  <Download size={16} className="text-accent" />
+                  <span>Download CV</span>
                 </a>
               )}
             </div>
 
-            {/* Direct Profiles */}
-            <div className="flex items-center gap-4 pt-1 text-xs sm:text-sm text-content-secondary">
-              <span className="font-medium text-content-secondary">Verified Profiles:</span>
+            {/* Social Row */}
+            <div className="flex items-center gap-3 pt-2">
               {PROFILE.social.github && (
                 <a
                   href={PROFILE.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-content-primary hover:text-accent transition-colors font-medium"
-                  aria-label="GitHub Profile"
+                  aria-label="GitHub"
+                  className="p-2.5 rounded-xl bg-surface border border-rule text-content-secondary hover:text-accent hover:border-accent/40 transition-colors duration-150"
                 >
-                  <Github size={15} />
-                  <span>github.com/kavi-22</span>
+                  <Github size={17} />
                 </a>
               )}
-              <span className="text-rule">•</span>
               {PROFILE.social.linkedin && (
                 <a
                   href={PROFILE.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-content-primary hover:text-accent transition-colors font-medium"
-                  aria-label="LinkedIn Profile"
+                  aria-label="LinkedIn"
+                  className="p-2.5 rounded-xl bg-surface border border-rule text-content-secondary hover:text-accent hover:border-accent/40 transition-colors duration-150"
                 >
-                  <Linkedin size={15} />
-                  <span>kaviyarasu-c-bsc</span>
+                  <Linkedin size={17} />
                 </a>
               )}
+              <a
+                href={`mailto:${PROFILE.email}`}
+                aria-label="Email"
+                className="p-2.5 rounded-xl bg-surface border border-rule text-content-secondary hover:text-accent hover:border-accent/40 transition-colors duration-150"
+              >
+                <Mail size={17} />
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Protected Profile Card (Carex UX Presentation) */}
-          <div className="lg:col-span-5 xl:col-span-5 2xl:col-span-5 w-full max-w-md mx-auto lg:max-w-none space-y-4">
-            
-            {/* The Protected Profile Image Component */}
-            <ProtectedProfileImage 
-              src={PROFILE.avatarUrl || "/profile.jpg"}
-              alt={`${PROFILE.name} - ${PROFILE.role}`}
-            />
+          {/* Right Column: Protected Profile Card */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.23, 1, 0.32, 1] }}
+            className="lg:col-span-5 max-w-sm sm:max-w-md mx-auto lg:max-w-none w-full"
+          >
+            <div className="relative p-2 rounded-3xl bg-gradient-to-br from-accent/30 via-rule to-accent-secondary/30 shadow-soft-md">
+              <div className="rounded-[20px] bg-surface p-3 space-y-3">
+                <ProtectedProfileImage
+                  src={PROFILE.avatarUrl || "/profile.jpg"}
+                  alt={`${PROFILE.name} — ${PROFILE.role}`}
+                />
 
-            {/* Key Verified Highlights Card Under Profile Photo */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-surface border border-rule shadow-soft-sm space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-rule">
-                <div className="flex items-center gap-2">
-                  <Award size={16} className="text-amber-500" />
-                  <span className="text-xs font-bold text-content-primary">Rock Star Award (2026)</span>
-                </div>
-                <span className="text-[11px] font-semibold text-accent px-2 py-0.5 rounded-full bg-accent-soft border border-accent/20">
-                  Arizon Digital
-                </span>
-              </div>
-
-              {/* 3 Metric Pills Row */}
-              <div className="grid grid-cols-3 gap-2.5 text-center">
-                <div className="p-2.5 rounded-xl bg-surface-muted/60 border border-rule-subtle">
-                  <div className="text-base sm:text-lg font-bold text-content-primary">1.6+ Yr</div>
-                  <div className="text-[11px] text-content-secondary">Experience</div>
-                </div>
-                <div className="p-2.5 rounded-xl bg-surface-muted/60 border border-rule-subtle">
-                  <div className="text-base sm:text-lg font-bold text-content-primary">3</div>
-                  <div className="text-[11px] text-content-secondary">Shipped Apps</div>
-                </div>
-                <div className="p-2.5 rounded-xl bg-surface-muted/60 border border-rule-subtle">
-                  <div className="text-base sm:text-lg font-bold text-content-primary">15+</div>
-                  <div className="text-[11px] text-content-secondary">Technologies</div>
+                <div className="px-2 pb-1 flex items-center justify-between gap-2 text-xs">
+                  <div>
+                    <div className="font-semibold text-content-primary">{PROFILE.name}</div>
+                    <div className="text-content-secondary">Arizon Digital · Chennai</div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-accent-soft text-accent font-semibold border border-accent/25">
+                    {dynamicExperienceShort} exp
+                  </span>
                 </div>
               </div>
             </div>
+          </motion.div>
+        </div>
 
-          </div>
-
+        {/* Scroll Indicator */}
+        <div className="mt-12 flex justify-center">
+          <button
+            type="button"
+            onClick={() => handleScrollTo("about")}
+            aria-label="Scroll to About section"
+            className="inline-flex flex-col items-center gap-1 text-xs text-content-muted hover:text-accent transition-colors duration-150"
+          >
+            <span>Scroll to explore</span>
+            <motion.span
+              animate={prefersReducedMotion ? undefined : { y: [0, 5, 0] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <ChevronDown size={16} />
+            </motion.span>
+          </button>
         </div>
       </div>
     </section>
